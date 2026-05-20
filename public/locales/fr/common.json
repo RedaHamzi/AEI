@@ -1,0 +1,159 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "apply": "Candidature",
+    "contact": "Contact",
+    "admin": "Administration"
+  },
+  "hero": {
+    "cta": "Soumettre ma candidature",
+    "scroll": "Découvrir"
+  },
+  "categories": {
+    "title": "Catégories de Prix",
+    "subtitle": "Découvrez les domaines d'excellence récompensés par les AEI Awards",
+    "learnMore": "En savoir plus",
+    "modal": {
+      "close": "Fermer",
+      "apply": "Postuler dans cette catégorie"
+    }
+  },
+  "vision": {
+    "badge": "Notre Mission"
+  },
+  "partners": {
+    "title": "Partenaires & Sponsors",
+    "subtitle": "Ils soutiennent l'excellence et l'innovation algérienne",
+    "sponsors": "Sponsors",
+    "partners": "Partenaires"
+  },
+  "news": {
+    "title": "Actualités",
+    "subtitle": "Restez informé des dernières nouvelles des AEI Awards",
+    "readMore": "Lire la suite",
+    "noNews": "Aucune actualité pour le moment"
+  },
+  "apply": {
+    "title": "Soumettre une Candidature",
+    "subtitle": "Rejoignez les lauréats de l'excellence algérienne",
+    "form": {
+      "name": "Nom complet",
+      "namePlaceholder": "Votre nom et prénom",
+      "email": "Adresse email",
+      "emailPlaceholder": "votre@email.com",
+      "phone": "Téléphone",
+      "phonePlaceholder": "+213 XXX XXX XXX",
+      "company": "Entreprise / Organisation",
+      "companyPlaceholder": "Nom de votre entreprise",
+      "category": "Catégorie de prix",
+      "categoryPlaceholder": "Sélectionner une catégorie",
+      "message": "Présentation de votre candidature",
+      "messagePlaceholder": "Décrivez votre projet, vos réalisations et pourquoi vous méritez ce prix...",
+      "files": "Pièces justificatives",
+      "filesHelp": "PDF, images (max 5MB par fichier)",
+      "submit": "Envoyer ma candidature",
+      "submitting": "Envoi en cours...",
+      "success": "Candidature soumise avec succès ! Nous vous contacterons bientôt.",
+      "error": "Erreur lors de l'envoi. Veuillez réessayer."
+    },
+    "validation": {
+      "nameRequired": "Le nom est requis",
+      "emailRequired": "L'email est requis",
+      "emailInvalid": "Format d'email invalide",
+      "categoryRequired": "Veuillez sélectionner une catégorie",
+      "messageRequired": "La présentation est requise",
+      "messageMinLength": "La présentation doit contenir au moins 50 caractères",
+      "fileTooLarge": "Le fichier dépasse 5MB",
+      "fileTypeInvalid": "Type de fichier non accepté"
+    }
+  },
+  "contact": {
+    "title": "Contactez-nous",
+    "subtitle": "Notre équipe est à votre disposition",
+    "form": {
+      "name": "Nom complet",
+      "namePlaceholder": "Votre nom",
+      "email": "Email",
+      "emailPlaceholder": "votre@email.com",
+      "phone": "Téléphone",
+      "phonePlaceholder": "+213 XXX XXX XXX",
+      "message": "Message",
+      "messagePlaceholder": "Votre message...",
+      "submit": "Envoyer le message",
+      "submitting": "Envoi...",
+      "success": "Message envoyé avec succès !",
+      "error": "Erreur lors de l'envoi."
+    },
+    "info": {
+      "address": "Adresse",
+      "phone": "Téléphone",
+      "email": "Email"
+    },
+    "validation": {
+      "nameRequired": "Le nom est requis",
+      "emailRequired": "L'email est requis",
+      "emailInvalid": "Email invalide",
+      "messageRequired": "Le message est requis"
+    }
+  },
+  "footer": {
+    "description": "La plateforme de référence pour célébrer l'excellence et l'innovation en Algérie.",
+    "quickLinks": "Liens rapides",
+    "followUs": "Suivez-nous",
+    "copyright": "Tous droits réservés.",
+    "madeWith": "Fait avec passion en Algérie"
+  },
+  "admin": {
+    "login": {
+      "title": "Administration",
+      "subtitle": "Accès réservé aux administrateurs",
+      "email": "Email",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "error": "Email ou mot de passe incorrect",
+      "notAdmin": "Vous n'avez pas les droits d'administration"
+    },
+    "dashboard": "Tableau de bord",
+    "categories": "Catégories",
+    "jury": "Jury",
+    "partners": "Partenaires",
+    "news": "Actualités",
+    "applications": "Candidatures",
+    "messages": "Messages",
+    "settings": "Paramètres",
+    "vision": "Vision",
+    "logout": "Déconnexion",
+    "actions": {
+      "add": "Ajouter",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "confirm": "Confirmer",
+      "view": "Voir"
+    },
+    "status": {
+      "pending": "En attente",
+      "reviewed": "Examiné",
+      "accepted": "Accepté",
+      "rejected": "Rejeté"
+    },
+    "table": {
+      "name": "Nom",
+      "email": "Email",
+      "category": "Catégorie",
+      "status": "Statut",
+      "date": "Date",
+      "actions": "Actions"
+    }
+  },
+  "common": {
+    "loading": "Chargement...",
+    "error": "Une erreur est survenue",
+    "noData": "Aucune donnée disponible",
+    "back": "Retour",
+    "close": "Fermer",
+    "confirm": "Confirmer",
+    "cancel": "Annuler"
+  }
+}

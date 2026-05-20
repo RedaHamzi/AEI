@@ -1,0 +1,159 @@
+{
+  "nav": {
+    "home": "Home",
+    "apply": "Apply",
+    "contact": "Contact",
+    "admin": "Administration"
+  },
+  "hero": {
+    "cta": "Submit Your Application",
+    "scroll": "Discover"
+  },
+  "categories": {
+    "title": "Award Categories",
+    "subtitle": "Discover the areas of excellence recognized by the AEI Awards",
+    "learnMore": "Learn more",
+    "modal": {
+      "close": "Close",
+      "apply": "Apply in this category"
+    }
+  },
+  "vision": {
+    "badge": "Our Mission"
+  },
+  "partners": {
+    "title": "Partners & Sponsors",
+    "subtitle": "Supporting Algerian excellence and innovation",
+    "sponsors": "Sponsors",
+    "partners": "Partners"
+  },
+  "news": {
+    "title": "Latest News",
+    "subtitle": "Stay updated with the latest AEI Awards news",
+    "readMore": "Read more",
+    "noNews": "No news available at the moment"
+  },
+  "apply": {
+    "title": "Submit Your Application",
+    "subtitle": "Join the laureates of Algerian excellence",
+    "form": {
+      "name": "Full name",
+      "namePlaceholder": "Your full name",
+      "email": "Email address",
+      "emailPlaceholder": "your@email.com",
+      "phone": "Phone",
+      "phonePlaceholder": "+213 XXX XXX XXX",
+      "company": "Company / Organization",
+      "companyPlaceholder": "Your company name",
+      "category": "Award category",
+      "categoryPlaceholder": "Select a category",
+      "message": "Application presentation",
+      "messagePlaceholder": "Describe your project, achievements and why you deserve this award...",
+      "files": "Supporting documents",
+      "filesHelp": "PDF, images (max 5MB per file)",
+      "submit": "Submit application",
+      "submitting": "Submitting...",
+      "success": "Application submitted successfully! We will contact you soon.",
+      "error": "Error submitting application. Please try again."
+    },
+    "validation": {
+      "nameRequired": "Name is required",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Invalid email format",
+      "categoryRequired": "Please select a category",
+      "messageRequired": "Application description is required",
+      "messageMinLength": "Description must be at least 50 characters",
+      "fileTooLarge": "File exceeds 5MB limit",
+      "fileTypeInvalid": "File type not accepted"
+    }
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "Our team is at your disposal",
+    "form": {
+      "name": "Full name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "emailPlaceholder": "your@email.com",
+      "phone": "Phone",
+      "phonePlaceholder": "+213 XXX XXX XXX",
+      "message": "Message",
+      "messagePlaceholder": "Your message...",
+      "submit": "Send message",
+      "submitting": "Sending...",
+      "success": "Message sent successfully!",
+      "error": "Error sending message."
+    },
+    "info": {
+      "address": "Address",
+      "phone": "Phone",
+      "email": "Email"
+    },
+    "validation": {
+      "nameRequired": "Name is required",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Invalid email",
+      "messageRequired": "Message is required"
+    }
+  },
+  "footer": {
+    "description": "The reference platform for celebrating excellence and innovation in Algeria.",
+    "quickLinks": "Quick links",
+    "followUs": "Follow us",
+    "copyright": "All rights reserved.",
+    "madeWith": "Made with passion in Algeria"
+  },
+  "admin": {
+    "login": {
+      "title": "Administration",
+      "subtitle": "Access restricted to administrators",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "error": "Incorrect email or password",
+      "notAdmin": "You do not have administrator rights"
+    },
+    "dashboard": "Dashboard",
+    "categories": "Categories",
+    "jury": "Jury",
+    "partners": "Partners",
+    "news": "News",
+    "applications": "Applications",
+    "messages": "Messages",
+    "settings": "Settings",
+    "vision": "Vision",
+    "logout": "Sign out",
+    "actions": {
+      "add": "Add",
+      "edit": "Edit",
+      "delete": "Delete",
+      "save": "Save",
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "view": "View"
+    },
+    "status": {
+      "pending": "Pending",
+      "reviewed": "Reviewed",
+      "accepted": "Accepted",
+      "rejected": "Rejected"
+    },
+    "table": {
+      "name": "Name",
+      "email": "Email",
+      "category": "Category",
+      "status": "Status",
+      "date": "Date",
+      "actions": "Actions"
+    }
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "noData": "No data available",
+    "back": "Back",
+    "close": "Close",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  }
+}
