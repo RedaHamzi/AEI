@@ -51,6 +51,7 @@ export default {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         serif: ['Playfair Display', 'Georgia', 'serif'],
         display: ['Poppins', 'system-ui', 'sans-serif'],
+        elegant: ['Cormorant Garamond', 'Playfair Display', 'Georgia', 'serif'],
       },
       borderRadius: {
         lg: "var(--radius)",
