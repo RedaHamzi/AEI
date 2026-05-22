@@ -5,13 +5,11 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import toast from 'react-hot-toast'
-import { Mail, Phone, MapPin, Send, Loader2, MessageCircle } from 'lucide-react'
+import { Mail, Phone, MapPin, Send, Loader2 } from 'lucide-react'
 import { supabase } from '../../lib/supabaseClient'
 import { useAppStore } from '../../stores/appStore'
 import { Button } from '../ui/button'
-import { Input } from '../ui/input'
-import { Textarea } from '../ui/textarea'
-import { Label } from '../ui/label'
+import { fadeUp, slideLeft, slideRight, goldLine } from '../../lib/animations'
 
 const schema = (lang) => z.object({
   name: z.string().min(2, lang === 'fr' ? 'Le nom est requis' : 'Name is required'),
@@ -19,6 +17,23 @@ const schema = (lang) => z.object({
   phone: z.string().optional(),
   message: z.string().min(10, lang === 'fr' ? 'Message trop court' : 'Message too short'),
 })
+
+function FieldWrap({ label, required, error, children }) {
+  return (
+    <div className="field-line">
+      <label>
+        {label}
+        {required && <span style={{ color: '#c9a86a' }}> *</span>}
+      </label>
+      {children}
+      {error && (
+        <span style={{ color: '#d97676', fontSize: '11px', letterSpacing: '.12em', textTransform: 'uppercase' }}>
+          {error}
+        </span>
+      )}
+    </div>
+  )
+}
 
 export default function ContactSection() {
   const { t } = useTranslation()
@@ -47,7 +62,6 @@ export default function ContactSection() {
       const { error } = await supabase.from('contact_messages').insert(data)
       if (error) throw error
 
-      // Send notification email
       try {
         await supabase.functions.invoke('send-contact-notification', {
           body: { ...data, adminEmail: settings.contact_email, language },
@@ -85,144 +99,178 @@ export default function ContactSection() {
   ]
 
   return (
-    <section id="contact" className="py-16 md:py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="aei-section" style={{ background: '#0d0c09' }}>
+      <div className="aei-container">
         {/* Section header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-14"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-80px' }}
+          className="mb-16"
         >
-          <div className="inline-flex items-center gap-2 bg-[#D4AF37]/10 border border-[#D4AF37]/20 rounded-full px-4 py-1.5 mb-4">
-            <MessageCircle className="w-4 h-4 text-[#D4AF37]" />
-            <span className="text-[#D4AF37] text-xs font-bold tracking-widest uppercase">
-              {language === 'fr' ? 'Nous contacter' : 'Get in touch'}
-            </span>
-          </div>
-          <h2 className="section-heading">{t('contact.title')}</h2>
-          <p className="section-subheading">{t('contact.subtitle')}</p>
-          <div className="gold-line mx-auto mt-6" />
+          <span className="eyebrow mb-4 block">
+            {language === 'fr' ? 'Nous contacter' : 'Get in touch'}
+          </span>
+          <h2
+            className="display mt-3"
+            style={{ fontSize: 'clamp(34px,4.4vw,60px)', color: '#f1ebdc' }}
+          >
+            {t('contact.title')}
+          </h2>
+          {/* Gold animated underline */}
+          <motion.span
+            variants={goldLine}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="block h-px mt-4 origin-left"
+            style={{ background: 'linear-gradient(90deg, transparent, #D4AF37, transparent)', maxWidth: '200px' }}
+          />
+          <p className="lead mt-4">{t('contact.subtitle')}</p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-10">
           {/* Contact Info */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-2 space-y-6"
+            variants={slideLeft}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-80px' }}
+            className="space-y-8"
           >
             <div>
-              <h3 className="text-xl font-bold text-slate-900 mb-2">
+              <h3
+                className="text-[22px] font-medium mb-2 text-[#f1ebdc]"
+                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              >
                 {language === 'fr' ? 'Informations de contact' : 'Contact information'}
               </h3>
-              <div className="w-8 h-0.5 bg-[#D4AF37] rounded-full mb-6" />
+              <div className="w-8 h-px bg-[#c9a86a] opacity-70 mb-6" />
             </div>
 
             {contactInfo.map(({ Icon, label, value, href }, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0, x: -16 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
+                transition={{ duration: 0.5, delay: i * 0.12 }}
                 className="flex items-start gap-4"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#D4AF37]/10 flex items-center justify-center flex-shrink-0">
-                  <Icon className="w-5 h-5 text-[#D4AF37]" />
-                </div>
+                {/* Icon container with hover animation */}
+                <motion.div
+                  whileHover={{ scale: 1.18, rotate: -8 }}
+                  transition={{ type: 'spring', stiffness: 350, damping: 18 }}
+                  className="w-12 h-12 flex items-center justify-center flex-shrink-0 relative"
+                  style={{ border: '1px solid rgba(214,188,134,.28)', background: 'rgba(201,168,106,.06)' }}
+                >
+                  {/* Gold pulse overlay on hover */}
+                  <motion.span
+                    initial={{ opacity: 0 }}
+                    whileHover={{ opacity: 0.15 }}
+                    transition={{ duration: 0.2 }}
+                    className="absolute inset-0"
+                    style={{ background: '#D4AF37' }}
+                    aria-hidden="true"
+                  />
+                  <Icon className="w-5 h-5 text-[#c9a86a] relative z-10" />
+                </motion.div>
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">{label}</div>
+                  <div
+                    className="mb-1"
+                    style={{ fontSize: '10px', letterSpacing: '.26em', textTransform: 'uppercase', color: '#8a8474' }}
+                  >
+                    {label}
+                  </div>
                   {href ? (
-                    <a href={href} className="text-slate-700 hover:text-[#D4AF37] transition-colors font-medium">
+                    <a href={href} className="text-[#c9c3b3] text-sm font-medium">
                       {value}
                     </a>
                   ) : (
-                    <div className="text-slate-700 font-medium">{value}</div>
+                    <div className="text-[#c9c3b3] text-sm font-medium">{value}</div>
                   )}
                 </div>
               </motion.div>
             ))}
 
-            {/* Decorative */}
-            <div className="mt-10 p-6 bg-[#0F172A] rounded-2xl">
-              <p className="text-[#D4AF37] font-serif italic text-lg mb-2">
+            {/* Pull quote */}
+            <div
+              className="mt-10 p-6 border border-[rgba(214,188,134,.14)]"
+              style={{ background: 'rgba(0,0,0,.25)' }}
+            >
+              <p
+                className="text-[#c9a86a] text-[18px] leading-[1.35]"
+                style={{ fontFamily: "'Cormorant Garamond', serif", fontStyle: 'italic' }}
+              >
                 {language === 'fr'
-                  ? '"L\'excellence algérienne, au coeur de l\'innovation."'
+                  ? '"L\'excellence algérienne, au cœur de l\'innovation."'
                   : '"Algerian excellence, at the heart of innovation."'}
               </p>
-              <div className="w-8 h-0.5 bg-[#D4AF37]/50 rounded-full" />
+              <div className="w-8 h-px bg-[#c9a86a] opacity-50 mt-4" />
             </div>
           </motion.div>
 
           {/* Contact Form */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:col-span-3"
+            variants={slideRight}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-80px' }}
           >
-            <form onSubmit={handleSubmit(onSubmit)} className="glass-card p-8 space-y-5 border border-slate-100">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-1.5">
-                  <Label htmlFor="name">{t('contact.form.name')} *</Label>
-                  <Input
+            <form onSubmit={handleSubmit(onSubmit)} className="form-card-dark grid gap-[22px]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-[22px]">
+                <FieldWrap label={t('contact.form.name')} required error={errors.name?.message}>
+                  <input
                     id="name"
                     {...register('name')}
                     placeholder={t('contact.form.namePlaceholder')}
                   />
-                  {errors.name && <p className="text-red-500 text-xs">{errors.name.message}</p>}
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="email">{t('contact.form.email')} *</Label>
-                  <Input
+                </FieldWrap>
+                <FieldWrap label={t('contact.form.email')} required error={errors.email?.message}>
+                  <input
                     id="email"
                     type="email"
                     {...register('email')}
                     placeholder={t('contact.form.emailPlaceholder')}
                   />
-                  {errors.email && <p className="text-red-500 text-xs">{errors.email.message}</p>}
-                </div>
+                </FieldWrap>
               </div>
 
-              <div className="space-y-1.5">
-                <Label htmlFor="phone">{t('contact.form.phone')}</Label>
-                <Input
+              <FieldWrap label={t('contact.form.phone')}>
+                <input
                   id="phone"
                   type="tel"
                   {...register('phone')}
                   placeholder={t('contact.form.phonePlaceholder')}
                 />
-              </div>
+              </FieldWrap>
 
-              <div className="space-y-1.5">
-                <Label htmlFor="message">{t('contact.form.message')} *</Label>
-                <Textarea
+              <FieldWrap label={t('contact.form.message')} required error={errors.message?.message}>
+                <textarea
                   id="message"
                   rows={5}
                   {...register('message')}
                   placeholder={t('contact.form.messagePlaceholder')}
+                  style={{ resize: 'vertical', minHeight: '120px' }}
                 />
-                {errors.message && <p className="text-red-500 text-xs">{errors.message.message}</p>}
-              </div>
+              </FieldWrap>
 
-              <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    {t('contact.form.submitting')}
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-4 h-4 mr-2" />
-                    {t('contact.form.submit')}
-                  </>
-                )}
-              </Button>
+              <motion.div whileTap={{ scale: 0.96 }} transition={{ type: 'spring', stiffness: 400, damping: 20 }}>
+                <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      {t('contact.form.submitting')}
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4 mr-2" />
+                      {t('contact.form.submit')}
+                    </>
+                  )}
+                </Button>
+              </motion.div>
             </form>
           </motion.div>
         </div>

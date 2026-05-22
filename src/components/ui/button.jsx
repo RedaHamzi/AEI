@@ -4,17 +4,24 @@ import { cva } from "class-variance-authority"
 import { cn } from "../../lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-full text-sm font-semibold ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[.965] transition-transform duration-[180ms]",
   {
     variants: {
       variant: {
-        default: "bg-[#D4AF37] text-slate-900 hover:bg-[#B8960C] hover:scale-105 active:scale-95 shadow-lg hover:shadow-[#D4AF37]/30",
-        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "border-2 border-[#D4AF37] text-[#D4AF37] bg-transparent hover:bg-[#D4AF37] hover:text-slate-900 hover:scale-105 active:scale-95",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-[#D4AF37] underline-offset-4 hover:underline",
-        dark: "bg-slate-800 text-white hover:bg-slate-700 hover:scale-105 active:scale-95",
+        default:
+          "bg-[#c9a86a] text-[#0d0c09] font-semibold rounded-full uppercase tracking-[.12em] text-[13px] border border-transparent",
+        destructive:
+          "bg-destructive text-destructive-foreground rounded-sm",
+        outline:
+          "border border-[rgba(214,188,134,.28)] text-[#f1ebdc] bg-transparent rounded-full uppercase tracking-[.12em] text-[13px]",
+        secondary:
+          "bg-[#131108] text-[#c9c3b3] border border-[rgba(214,188,134,.14)] rounded-sm",
+        ghost:
+          "text-[#c9c3b3] hover:bg-[rgba(201,168,106,.06)] rounded-sm",
+        link:
+          "text-[#c9a86a] underline-offset-4 hover:underline",
+        dark:
+          "bg-[#181510] text-[#f1ebdc] border border-[rgba(214,188,134,.28)] rounded-sm uppercase tracking-[.1em] text-[11px]",
       },
       size: {
         default: "h-10 px-6 py-2",

@@ -87,63 +87,71 @@ export default function AdminCategories() {
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Catégories de Prix</h1>
-          <p className="text-slate-500 text-sm mt-1">Gérez les catégories des AEI Awards</p>
+          <h1
+            className="text-[28px] font-normal text-[#f1ebdc]"
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          >
+            Catégories de Prix
+          </h1>
+          <p className="text-[#8a8474] text-[11px] tracking-[.18em] uppercase mt-1">Gérez les catégories des AEI Awards</p>
         </div>
         <Button onClick={openCreate}>
           <Plus className="w-4 h-4 mr-2" /> Ajouter
         </Button>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+      <div style={{ background: '#131108', border: '1px solid rgba(214,188,134,.14)' }}>
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-100">
-                <th className="text-left px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Nom FR</th>
-                <th className="text-left px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Nom EN</th>
-                <th className="text-left px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Ordre</th>
-                <th className="text-left px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Vedette</th>
-                <th className="text-right px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Actions</th>
+              <tr style={{ background: '#181510', borderBottom: '1px solid rgba(214,188,134,.14)' }}>
+                <th className="text-left px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Nom FR</th>
+                <th className="text-left px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Nom EN</th>
+                <th className="text-left px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Ordre</th>
+                <th className="text-left px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Vedette</th>
+                <th className="text-right px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-50">
+            <tbody className="divide-y divide-[rgba(214,188,134,.08)]">
               {loading && (
-                <tr><td colSpan={5} className="px-6 py-12 text-center"><Loader2 className="w-6 h-6 animate-spin mx-auto text-slate-300" /></td></tr>
+                <tr><td colSpan={5} className="px-6 py-12 text-center"><Loader2 className="w-5 h-5 animate-spin mx-auto text-[#8a8474]" /></td></tr>
               )}
               {!loading && categories.length === 0 && (
-                <tr><td colSpan={5} className="px-6 py-12 text-center text-slate-400">Aucune catégorie</td></tr>
+                <tr><td colSpan={5} className="px-6 py-12 text-center text-[#8a8474] text-sm">Aucune catégorie</td></tr>
               )}
               {categories.map((cat) => (
-                <tr key={cat.id} className="hover:bg-slate-50/50 transition-colors">
+                <tr key={cat.id} className="hover:bg-[rgba(201,168,106,.03)] transition-colors">
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
                       {cat.icon_url ? (
-                        <img src={cat.icon_url} alt="" className="w-8 h-8 object-contain rounded" />
+                        <img src={cat.icon_url} alt="" className="w-8 h-8 object-contain" />
                       ) : (
-                        <div className="w-8 h-8 rounded-lg bg-[#D4AF37]/10 flex items-center justify-center">
-                          <Award className="w-4 h-4 text-[#D4AF37]" />
+                        <div
+                          className="w-8 h-8 flex items-center justify-center flex-shrink-0"
+                          style={{ border: '1px solid rgba(214,188,134,.28)', background: 'rgba(201,168,106,.06)' }}
+                        >
+                          <Award className="w-4 h-4 text-[#c9a86a]" />
                         </div>
                       )}
-                      <span className="font-medium text-slate-900 text-sm">{cat.name_fr}</span>
+                      <span className="font-medium text-[#f1ebdc] text-sm">{cat.name_fr}</span>
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-slate-600 text-sm">{cat.name_en}</td>
-                  <td className="px-6 py-4 text-slate-600 text-sm">{cat.order}</td>
+                  <td className="px-6 py-4 text-[#8a8474] text-sm">{cat.name_en}</td>
+                  <td className="px-6 py-4 text-[#8a8474] text-sm">{cat.order}</td>
                   <td className="px-6 py-4">
                     <button
                       onClick={() => toggleFeatured(cat)}
-                      className={`p-1.5 rounded-lg transition-colors ${cat.is_featured ? 'text-[#D4AF37] bg-[#D4AF37]/10' : 'text-slate-300 hover:text-[#D4AF37]'}`}
+                      className={`p-1.5 transition-colors ${cat.is_featured ? 'text-[#c9a86a]' : 'text-[#8a8474] hover:text-[#c9a86a]'}`}
                     >
                       <Star className="w-4 h-4" fill={cat.is_featured ? 'currentColor' : 'none'} />
                     </button>
                   </td>
                   <td className="px-6 py-4 text-right">
                     <div className="flex items-center justify-end gap-2">
-                      <button onClick={() => openEdit(cat)} className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+                      <button onClick={() => openEdit(cat)} className="p-1.5 text-[#8a8474] hover:text-[#c9c3b3] transition-colors">
                         <Pencil className="w-4 h-4" />
                       </button>
-                      <button onClick={() => handleDelete(cat.id)} className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors">
+                      <button onClick={() => handleDelete(cat.id)} className="p-1.5 text-[#8a8474] hover:text-[#fc8181] transition-colors">
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
@@ -190,7 +198,7 @@ export default function AdminCategories() {
                 <Input type="number" {...register('order')} placeholder="0" />
               </div>
               <div className="flex items-center gap-2 pt-6">
-                <input type="checkbox" id="is_featured" {...register('is_featured')} className="rounded" />
+                <input type="checkbox" id="is_featured" {...register('is_featured')} className="rounded accent-[#c9a86a]" />
                 <Label htmlFor="is_featured">Vedette</Label>
               </div>
             </div>
@@ -200,10 +208,10 @@ export default function AdminCategories() {
                 type="file"
                 accept="image/*"
                 onChange={(e) => setIconFile(e.target.files[0])}
-                className="block w-full text-sm text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#D4AF37]/10 file:text-[#D4AF37] hover:file:bg-[#D4AF37]/20 transition-all"
+                className="block w-full text-sm text-[#8a8474] file:mr-3 file:py-1.5 file:px-3 file:border file:border-[rgba(214,188,134,.28)] file:text-xs file:font-medium file:text-[#c9a86a] file:bg-transparent hover:file:bg-[rgba(201,168,106,.06)] transition-all"
               />
               {editItem?.icon_url && !iconFile && (
-                <img src={editItem.icon_url} alt="" className="w-10 h-10 object-contain rounded border border-slate-200 mt-2" />
+                <img src={editItem.icon_url} alt="" className="w-10 h-10 object-contain mt-2" style={{ border: '1px solid rgba(214,188,134,.14)' }} />
               )}
             </div>
             <DialogFooter className="gap-2 pt-2">

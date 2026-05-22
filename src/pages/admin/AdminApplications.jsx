@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import toast from 'react-hot-toast'
-import { FileText, Eye, Download, Filter, Loader2, ExternalLink } from 'lucide-react'
+import { FileText, Eye, Filter, Loader2, ExternalLink } from 'lucide-react'
 import { supabase } from '../../lib/supabaseClient'
 import { formatDate } from '../../lib/utils'
 import { Button } from '../../components/ui/button'
@@ -19,10 +19,10 @@ const statusOptions = [
 ]
 
 const statusBadge = {
-  pending: 'bg-amber-100 text-amber-700',
-  reviewed: 'bg-blue-100 text-blue-700',
-  accepted: 'bg-emerald-100 text-emerald-700',
-  rejected: 'bg-red-100 text-red-700',
+  pending: 'bg-[rgba(201,168,106,.12)] text-[#c9a86a] border border-[rgba(201,168,106,.3)]',
+  reviewed: 'bg-[rgba(99,179,237,.1)] text-[#63b3ed] border border-[rgba(99,179,237,.3)]',
+  accepted: 'bg-[rgba(72,187,120,.1)] text-[#48bb78] border border-[rgba(72,187,120,.3)]',
+  rejected: 'bg-[rgba(252,129,129,.1)] text-[#fc8181] border border-[rgba(252,129,129,.3)]',
 }
 
 const statusLabel = { pending: 'En attente', reviewed: 'Examiné', accepted: 'Accepté', rejected: 'Rejeté' }
@@ -83,11 +83,16 @@ export default function AdminApplications() {
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Candidatures</h1>
-          <p className="text-slate-500 text-sm mt-1">{applications.length} candidature(s)</p>
+          <h1
+            className="text-[28px] font-normal text-[#f1ebdc]"
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          >
+            Candidatures
+          </h1>
+          <p className="text-[#8a8474] text-[11px] tracking-[.18em] uppercase mt-1">{applications.length} candidature(s)</p>
         </div>
         <div className="flex items-center gap-2">
-          <Filter className="w-4 h-4 text-slate-400" />
+          <Filter className="w-4 h-4 text-[#8a8474]" />
           <Select value={filter} onValueChange={setFilter}>
             <SelectTrigger className="w-40">
               <SelectValue />
@@ -101,46 +106,46 @@ export default function AdminApplications() {
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+      <div style={{ background: '#131108', border: '1px solid rgba(214,188,134,.14)' }}>
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-100">
-                <th className="text-left px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Candidat</th>
-                <th className="text-left px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Email</th>
-                <th className="text-left px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Catégorie</th>
-                <th className="text-left px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Statut</th>
-                <th className="text-left px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Date</th>
-                <th className="text-right px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Actions</th>
+              <tr style={{ background: '#181510', borderBottom: '1px solid rgba(214,188,134,.14)' }}>
+                <th className="text-left px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Candidat</th>
+                <th className="text-left px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Email</th>
+                <th className="text-left px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Catégorie</th>
+                <th className="text-left px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Statut</th>
+                <th className="text-left px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Date</th>
+                <th className="text-right px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-50">
+            <tbody className="divide-y divide-[rgba(214,188,134,.08)]">
               {loading && (
-                <tr><td colSpan={6} className="px-6 py-12 text-center"><Loader2 className="w-6 h-6 animate-spin mx-auto text-slate-300" /></td></tr>
+                <tr><td colSpan={6} className="px-6 py-12 text-center"><Loader2 className="w-5 h-5 animate-spin mx-auto text-[#8a8474]" /></td></tr>
               )}
               {!loading && applications.length === 0 && (
-                <tr><td colSpan={6} className="px-6 py-12 text-center text-slate-400">Aucune candidature trouvée</td></tr>
+                <tr><td colSpan={6} className="px-6 py-12 text-center text-[#8a8474] text-sm">Aucune candidature trouvée</td></tr>
               )}
               {applications.map((app) => (
-                <tr key={app.id} className="hover:bg-slate-50/50 transition-colors">
+                <tr key={app.id} className="hover:bg-[rgba(201,168,106,.03)] transition-colors">
                   <td className="px-6 py-4">
-                    <div className="font-medium text-slate-900 text-sm">{app.user_name}</div>
-                    {app.company_name && <div className="text-slate-400 text-xs">{app.company_name}</div>}
+                    <div className="font-medium text-[#f1ebdc] text-sm">{app.user_name}</div>
+                    {app.company_name && <div className="text-[#8a8474] text-xs">{app.company_name}</div>}
                   </td>
-                  <td className="px-6 py-4 text-slate-600 text-sm">{app.user_email}</td>
-                  <td className="px-6 py-4 text-slate-600 text-sm">
+                  <td className="px-6 py-4 text-[#8a8474] text-sm">{app.user_email}</td>
+                  <td className="px-6 py-4 text-[#8a8474] text-sm">
                     {app.award_categories?.name_fr || '—'}
                   </td>
                   <td className="px-6 py-4">
-                    <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold ${statusBadge[app.status]}`}>
+                    <span className={`inline-flex px-2.5 py-0.5 text-xs font-medium ${statusBadge[app.status]}`}>
                       {statusLabel[app.status]}
                     </span>
                   </td>
-                  <td className="px-6 py-4 text-slate-500 text-sm">{formatDate(app.submitted_at)}</td>
+                  <td className="px-6 py-4 text-[#8a8474] text-sm">{formatDate(app.submitted_at)}</td>
                   <td className="px-6 py-4 text-right">
                     <button
                       onClick={() => openApp(app)}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors"
+                      className="p-1.5 text-[#8a8474] hover:text-[#c9a86a] transition-colors"
                     >
                       <Eye className="w-4 h-4" />
                     </button>
@@ -171,16 +176,19 @@ export default function AdminApplications() {
                   { label: 'Statut actuel', value: statusLabel[selectedApp.status] },
                 ].map(({ label, value }) => (
                   <div key={label}>
-                    <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">{label}</div>
-                    <div className="text-slate-700 text-sm">{value}</div>
+                    <div className="text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474] mb-1">{label}</div>
+                    <div className="text-[#c9c3b3] text-sm">{value}</div>
                   </div>
                 ))}
               </div>
 
               {/* Message */}
               <div>
-                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Présentation</div>
-                <div className="bg-slate-50 rounded-xl p-4 text-slate-700 text-sm leading-relaxed">
+                <div className="text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474] mb-2">Présentation</div>
+                <div
+                  className="p-4 text-[#c9c3b3] text-sm leading-relaxed"
+                  style={{ background: 'rgba(0,0,0,.25)', border: '1px solid rgba(214,188,134,.14)' }}
+                >
                   {selectedApp.message}
                 </div>
               </div>
@@ -188,7 +196,7 @@ export default function AdminApplications() {
               {/* Files */}
               {selectedApp.file_urls?.length > 0 && (
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Fichiers joints</div>
+                  <div className="text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474] mb-2">Fichiers joints</div>
                   <div className="space-y-2">
                     {selectedApp.file_urls.map((url, i) => (
                       <a
@@ -196,7 +204,7 @@ export default function AdminApplications() {
                         href={url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-[#D4AF37] text-sm hover:underline"
+                        className="flex items-center gap-2 text-[#c9a86a] text-sm hover:text-[#e3c98e] transition-colors"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         Fichier {i + 1}
@@ -220,17 +228,17 @@ export default function AdminApplications() {
 
               {/* Status Update */}
               <div>
-                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Mettre à jour le statut</div>
+                <div className="text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474] mb-3">Mettre à jour le statut</div>
                 <div className="flex flex-wrap gap-2">
                   {['pending', 'reviewed', 'accepted', 'rejected'].map((s) => (
                     <button
                       key={s}
                       onClick={() => updateStatus(s)}
                       disabled={updatingStatus || selectedApp.status === s}
-                      className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all border ${
+                      className={`px-4 py-1.5 text-xs font-medium transition-all border ${
                         selectedApp.status === s
-                          ? `${statusBadge[s]} border-current`
-                          : 'border-slate-200 text-slate-500 hover:border-[#D4AF37] hover:text-[#D4AF37]'
+                          ? `${statusBadge[s]}`
+                          : 'border-[rgba(214,188,134,.28)] text-[#8a8474] hover:border-[#c9a86a] hover:text-[#c9a86a]'
                       } disabled:opacity-50`}
                     >
                       {statusLabel[s]}

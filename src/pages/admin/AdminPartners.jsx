@@ -68,56 +68,71 @@ export default function AdminPartners() {
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Partenaires & Sponsors</h1>
-          <p className="text-slate-500 text-sm mt-1">{partners.length} partenaires</p>
+          <h1
+            className="text-[28px] font-normal text-[#f1ebdc]"
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          >
+            Partenaires & Sponsors
+          </h1>
+          <p className="text-[#8a8474] text-[11px] tracking-[.18em] uppercase mt-1">{partners.length} partenaires</p>
         </div>
         <Button onClick={openCreate}><Plus className="w-4 h-4 mr-2" /> Ajouter</Button>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+      <div style={{ background: '#131108', border: '1px solid rgba(214,188,134,.14)' }}>
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-100">
-                <th className="text-left px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Logo & Nom</th>
-                <th className="text-left px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Type</th>
-                <th className="text-left px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Statut</th>
-                <th className="text-right px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Actions</th>
+              <tr style={{ background: '#181510', borderBottom: '1px solid rgba(214,188,134,.14)' }}>
+                <th className="text-left px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Logo & Nom</th>
+                <th className="text-left px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Type</th>
+                <th className="text-left px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Statut</th>
+                <th className="text-right px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-50">
-              {loading && <tr><td colSpan={4} className="px-6 py-12 text-center"><Loader2 className="w-6 h-6 animate-spin mx-auto text-slate-300" /></td></tr>}
-              {!loading && partners.length === 0 && <tr><td colSpan={4} className="px-6 py-12 text-center text-slate-400">Aucun partenaire</td></tr>}
+            <tbody className="divide-y divide-[rgba(214,188,134,.08)]">
+              {loading && <tr><td colSpan={4} className="px-6 py-12 text-center"><Loader2 className="w-5 h-5 animate-spin mx-auto text-[#8a8474]" /></td></tr>}
+              {!loading && partners.length === 0 && <tr><td colSpan={4} className="px-6 py-12 text-center text-[#8a8474] text-sm">Aucun partenaire</td></tr>}
               {partners.map((p) => (
-                <tr key={p.id} className="hover:bg-slate-50/50 transition-colors">
+                <tr key={p.id} className="hover:bg-[rgba(201,168,106,.03)] transition-colors">
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
                       {p.logo_url ? (
-                        <img src={p.logo_url} alt={p.name} className="w-12 h-8 object-contain rounded" />
+                        <img src={p.logo_url} alt={p.name} className="w-12 h-8 object-contain" />
                       ) : (
-                        <div className="w-12 h-8 bg-slate-100 rounded flex items-center justify-center">
-                          <Building2 className="w-4 h-4 text-slate-300" />
+                        <div
+                          className="w-12 h-8 flex items-center justify-center"
+                          style={{ border: '1px solid rgba(214,188,134,.14)', background: '#181510' }}
+                        >
+                          <Building2 className="w-4 h-4 text-[#8a8474]" />
                         </div>
                       )}
-                      <span className="font-medium text-slate-900 text-sm">{p.name}</span>
+                      <span className="font-medium text-[#f1ebdc] text-sm">{p.name}</span>
                     </div>
                   </td>
                   <td className="px-6 py-4">
-                    <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${p.type === 'sponsor' ? 'bg-[#D4AF37]/10 text-[#D4AF37]' : 'bg-blue-50 text-blue-600'}`}>
+                    <span className={`px-2.5 py-0.5 text-xs font-medium ${
+                      p.type === 'sponsor'
+                        ? 'bg-[rgba(201,168,106,.12)] text-[#c9a86a] border border-[rgba(201,168,106,.3)]'
+                        : 'bg-[rgba(99,179,237,.1)] text-[#63b3ed] border border-[rgba(99,179,237,.3)]'
+                    }`}>
                       {p.type === 'sponsor' ? 'Sponsor' : 'Partenaire'}
                     </span>
                   </td>
                   <td className="px-6 py-4">
-                    <button onClick={() => toggleActive(p)} className="text-slate-400 hover:text-[#D4AF37] transition-colors">
-                      {p.is_active ? <ToggleRight className="w-5 h-5 text-emerald-500" /> : <ToggleLeft className="w-5 h-5 text-slate-300" />}
+                    <button onClick={() => toggleActive(p)} className="text-[#8a8474] hover:text-[#c9a86a] transition-colors">
+                      {p.is_active
+                        ? <ToggleRight className="w-5 h-5 text-[#48bb78]" />
+                        : <ToggleLeft className="w-5 h-5 text-[#8a8474]" />
+                      }
                     </button>
                   </td>
                   <td className="px-6 py-4 text-right">
                     <div className="flex items-center justify-end gap-2">
-                      <button onClick={() => openEdit(p)} className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+                      <button onClick={() => openEdit(p)} className="p-1.5 text-[#8a8474] hover:text-[#c9c3b3] transition-colors">
                         <Pencil className="w-4 h-4" />
                       </button>
-                      <button onClick={() => handleDelete(p.id)} className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors">
+                      <button onClick={() => handleDelete(p.id)} className="p-1.5 text-[#8a8474] hover:text-[#fc8181] transition-colors">
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
@@ -165,7 +180,7 @@ export default function AdminPartners() {
                 type="file"
                 accept="image/*"
                 onChange={(e) => setLogoFile(e.target.files[0])}
-                className="block w-full text-sm text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#D4AF37]/10 file:text-[#D4AF37]"
+                className="block w-full text-sm text-[#8a8474] file:mr-3 file:py-1.5 file:px-3 file:border file:border-[rgba(214,188,134,.28)] file:text-xs file:font-medium file:text-[#c9a86a] file:bg-transparent hover:file:bg-[rgba(201,168,106,.06)] transition-all"
               />
               {editItem?.logo_url && !logoFile && (
                 <img src={editItem.logo_url} alt="" className="h-8 object-contain mt-2" />

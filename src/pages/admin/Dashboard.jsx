@@ -1,24 +1,41 @@
 import React, { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { FileText, MessageSquare, Newspaper, Award, TrendingUp, Clock } from 'lucide-react'
+import { FileText, MessageSquare, Newspaper, Award, Clock } from 'lucide-react'
 import { supabase } from '../../lib/supabaseClient'
 import { formatDate } from '../../lib/utils'
 
-function StatCard({ icon: Icon, label, value, color, index }) {
+const statusBadge = {
+  pending: 'bg-[rgba(201,168,106,.12)] text-[#c9a86a] border border-[rgba(201,168,106,.3)]',
+  reviewed: 'bg-[rgba(99,179,237,.1)] text-[#63b3ed] border border-[rgba(99,179,237,.3)]',
+  accepted: 'bg-[rgba(72,187,120,.1)] text-[#48bb78] border border-[rgba(72,187,120,.3)]',
+  rejected: 'bg-[rgba(252,129,129,.1)] text-[#fc8181] border border-[rgba(252,129,129,.3)]',
+}
+const statusLabels = { pending: 'En attente', reviewed: 'Examiné', accepted: 'Accepté', rejected: 'Rejeté' }
+
+function StatCard({ icon: Icon, label, value, index }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: index * 0.1 }}
-      className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100"
+      transition={{ duration: 0.4, delay: index * 0.08 }}
+      className="p-6"
+      style={{ background: '#131108', border: '1px solid rgba(214,188,134,.14)' }}
     >
       <div className="flex items-center justify-between mb-4">
-        <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${color}`}>
-          <Icon className="w-6 h-6" />
+        <div
+          className="w-10 h-10 flex items-center justify-center"
+          style={{ border: '1px solid rgba(214,188,134,.28)', background: 'rgba(201,168,106,.06)' }}
+        >
+          <Icon className="w-5 h-5 text-[#c9a86a]" />
         </div>
       </div>
-      <div className="text-3xl font-bold text-slate-900">{value}</div>
-      <div className="text-slate-500 text-sm mt-1">{label}</div>
+      <div
+        className="text-[32px] font-normal text-[#f1ebdc] leading-none mb-1"
+        style={{ fontFamily: "'Cormorant Garamond', serif" }}
+      >
+        {value}
+      </div>
+      <div className="text-[#8a8474] text-[11px] tracking-[.18em] uppercase">{label}</div>
     </motion.div>
   )
 }
@@ -50,25 +67,22 @@ export default function Dashboard() {
   }, [])
 
   const statCards = [
-    { icon: FileText, label: 'Candidatures', value: stats.applications, color: 'bg-[#D4AF37]/10 text-[#D4AF37]' },
-    { icon: MessageSquare, label: 'Messages', value: stats.messages, color: 'bg-blue-50 text-blue-600' },
-    { icon: Newspaper, label: 'Actualités', value: stats.news, color: 'bg-emerald-50 text-emerald-600' },
-    { icon: Award, label: 'Catégories', value: stats.categories, color: 'bg-purple-50 text-purple-600' },
+    { icon: FileText, label: 'Candidatures', value: stats.applications },
+    { icon: MessageSquare, label: 'Messages', value: stats.messages },
+    { icon: Newspaper, label: 'Actualités', value: stats.news },
+    { icon: Award, label: 'Catégories', value: stats.categories },
   ]
-
-  const statusColors = {
-    pending: 'bg-amber-100 text-amber-700',
-    reviewed: 'bg-blue-100 text-blue-700',
-    accepted: 'bg-emerald-100 text-emerald-700',
-    rejected: 'bg-red-100 text-red-700',
-  }
-  const statusLabels = { pending: 'En attente', reviewed: 'Examiné', accepted: 'Accepté', rejected: 'Rejeté' }
 
   return (
     <div className="p-6 space-y-8">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Tableau de bord</h1>
-        <p className="text-slate-500 text-sm mt-1">Vue d'ensemble de la plateforme AEI Awards</p>
+        <h1
+          className="text-[28px] font-normal text-[#f1ebdc]"
+          style={{ fontFamily: "'Cormorant Garamond', serif" }}
+        >
+          Tableau de bord
+        </h1>
+        <p className="text-[#8a8474] text-[11px] tracking-[.18em] uppercase mt-1">Vue d'ensemble de la plateforme AEI Awards</p>
       </div>
 
       {/* Stats */}
@@ -82,43 +96,43 @@ export default function Dashboard() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: 0.4 }}
-        className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden"
+        transition={{ duration: 0.4, delay: 0.35 }}
+        style={{ background: '#131108', border: '1px solid rgba(214,188,134,.14)' }}
       >
-        <div className="p-6 border-b border-slate-100">
+        <div className="p-6 border-b border-[rgba(214,188,134,.14)]">
           <div className="flex items-center gap-2">
-            <Clock className="w-5 h-5 text-[#D4AF37]" />
-            <h2 className="font-semibold text-slate-900">Dernières candidatures</h2>
+            <Clock className="w-4 h-4 text-[#c9a86a]" />
+            <h2 className="text-[#c9c3b3] text-sm font-medium">Dernières candidatures</h2>
           </div>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-slate-50">
-                <th className="text-left px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Candidat</th>
-                <th className="text-left px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Email</th>
-                <th className="text-left px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Statut</th>
-                <th className="text-left px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Date</th>
+              <tr style={{ background: '#181510' }}>
+                <th className="text-left px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Candidat</th>
+                <th className="text-left px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Email</th>
+                <th className="text-left px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Statut</th>
+                <th className="text-left px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Date</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-50">
+            <tbody className="divide-y divide-[rgba(214,188,134,.08)]">
               {recentApps.length === 0 && !loading && (
                 <tr>
-                  <td colSpan={4} className="px-6 py-8 text-center text-slate-400 text-sm">
+                  <td colSpan={4} className="px-6 py-8 text-center text-[#8a8474] text-sm">
                     Aucune candidature pour le moment
                   </td>
                 </tr>
               )}
               {recentApps.map((app, i) => (
-                <tr key={i} className="hover:bg-slate-50/50 transition-colors">
-                  <td className="px-6 py-4 font-medium text-slate-900 text-sm">{app.user_name}</td>
-                  <td className="px-6 py-4 text-slate-500 text-sm">{app.user_email}</td>
+                <tr key={i} className="hover:bg-[rgba(201,168,106,.03)] transition-colors">
+                  <td className="px-6 py-4 font-medium text-[#f1ebdc] text-sm">{app.user_name}</td>
+                  <td className="px-6 py-4 text-[#8a8474] text-sm">{app.user_email}</td>
                   <td className="px-6 py-4">
-                    <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold ${statusColors[app.status]}`}>
+                    <span className={`inline-flex px-2.5 py-0.5 text-xs font-medium ${statusBadge[app.status]}`}>
                       {statusLabels[app.status]}
                     </span>
                   </td>
-                  <td className="px-6 py-4 text-slate-500 text-sm">{formatDate(app.submitted_at)}</td>
+                  <td className="px-6 py-4 text-[#8a8474] text-sm">{formatDate(app.submitted_at)}</td>
                 </tr>
               ))}
             </tbody>

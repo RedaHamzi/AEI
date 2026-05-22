@@ -8,11 +8,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        gold: "#D4AF37",
-        "gold-light": "#E8CE6A",
-        "gold-dark": "#B8960C",
-        "slate-primary": "#0F172A",
-        "slate-secondary": "#1E293B",
+        gold: "#c9a86a",
+        "gold-hi": "#e3c98e",
+        "gold-deep": "#8d7036",
+        "gold-light": "#e3c98e",
+        "gold-dark": "#8d7036",
+        ivory: "#f1ebdc",
+        "ivory-dim": "#c9c3b3",
+        "ivory-mut": "#8a8474",
+        "aei-bg": "#0d0c09",
+        "aei-bg-2": "#131108",
+        "aei-bg-3": "#181510",
+        "slate-primary": "#0d0c09",
+        "slate-secondary": "#131108",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -48,14 +56,14 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        serif: ['Playfair Display', 'Georgia', 'serif'],
-        display: ['Poppins', 'system-ui', 'sans-serif'],
+        sans: ['Manrope', 'system-ui', '-apple-system', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        serif: ['Cormorant Garamond', 'Times New Roman', 'serif'],
       },
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        md: "var(--radius)",
+        sm: "var(--radius)",
+        DEFAULT: "var(--radius)",
       },
       keyframes: {
         "accordion-down": {
@@ -70,21 +78,20 @@ export default {
           "0%": { transform: "translateX(-100%)" },
           "100%": { transform: "translateX(100%)" },
         },
-        "gold-pulse": {
-          "0%, 100%": { boxShadow: "0 0 0 0 rgba(212, 175, 55, 0.4)" },
-          "70%": { boxShadow: "0 0 0 10px rgba(212, 175, 55, 0)" },
+        "reveal-in": {
+          from: { transform: "translateY(12px)" },
+          to: { transform: "none" },
         },
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-10px)" },
+        "medallion-spin": {
+          to: { transform: "rotate(360deg)" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         shimmer: "shimmer 2s infinite",
-        "gold-pulse": "gold-pulse 2s infinite",
-        float: "float 3s ease-in-out infinite",
+        "reveal": "reveal-in 0.8s cubic-bezier(.2,.7,.2,1) forwards",
+        "spin-slow": "medallion-spin 90s linear infinite",
       },
     },
   },

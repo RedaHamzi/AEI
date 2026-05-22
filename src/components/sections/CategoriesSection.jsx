@@ -1,54 +1,51 @@
 import React, { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
-import { Award, ArrowRight, X } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { supabase } from '../../lib/supabaseClient'
 import { useAppStore } from '../../stores/appStore'
 import { getLocalizedField } from '../../lib/utils'
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../ui/dialog'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../ui/dialog'
 import { Button } from '../ui/button'
+import { fadeUp, scaleIn, stagger, goldLine, cardHover, cardHoverTransition } from '../../lib/animations'
 
-const categoryIcons = ['trophy', 'star', 'zap', 'globe', 'leaf', 'cpu', 'heart', 'building']
-
-function CategoryCard({ category, lang, onClick, index }) {
+function StarSVG({ className = '' }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.08 }}
-      whileHover={{ y: -6, transition: { duration: 0.2 } }}
+    <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
+      <path fill="currentColor" d="M50 4 L58 30 L84 22 L70 44 L96 50 L70 56 L84 78 L58 70 L50 96 L42 70 L16 78 L30 56 L4 50 L30 44 L16 22 L42 30 Z" />
+    </svg>
+  )
+}
+
+function CategoryCard({ category, lang, onClick }) {
+  return (
+    <motion.button
+      variants={scaleIn}
+      whileHover={cardHover}
+      whileTap={{ scale: 0.97 }}
+      transition={cardHoverTransition}
       onClick={onClick}
-      className="glass-card card-shine p-6 cursor-pointer group border border-white/10 hover:border-[#D4AF37]/30 transition-all duration-300 hover:shadow-2xl hover:shadow-[#D4AF37]/10"
+      className="cat-card text-left relative"
+      style={{ position: 'relative' }}
     >
-      {/* Icon */}
-      <div className="w-14 h-14 rounded-2xl bg-[#D4AF37]/10 flex items-center justify-center mb-5 group-hover:bg-[#D4AF37]/20 transition-colors duration-300">
-        {category.icon_url ? (
-          <img src={category.icon_url} alt="" className="w-8 h-8 object-contain" />
-        ) : (
-          <Award className="w-7 h-7 text-[#D4AF37]" />
-        )}
-      </div>
-
-      {/* Featured badge */}
-      {category.is_featured && (
-        <span className="inline-block bg-[#D4AF37]/10 text-[#D4AF37] text-xs font-semibold px-2.5 py-0.5 rounded-full mb-3 border border-[#D4AF37]/20">
-          {lang === 'fr' ? 'Vedette' : 'Featured'}
-        </span>
-      )}
-
-      <h3 className="font-bold text-slate-900 text-lg mb-2 group-hover:text-[#D4AF37] transition-colors duration-200">
-        {getLocalizedField(category, 'name', lang)}
-      </h3>
-      <p className="text-slate-500 text-sm leading-relaxed line-clamp-3">
-        {getLocalizedField(category, 'description', lang)}
-      </p>
-
-      <div className="flex items-center gap-1.5 mt-4 text-[#D4AF37] text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+      {/* Gold shimmer border overlay on hover */}
+      <motion.span
+        initial={{ opacity: 0 }}
+        whileHover={{ opacity: 1 }}
+        transition={{ duration: 0.25 }}
+        className="pointer-events-none absolute inset-0 rounded-[inherit]"
+        style={{ border: '1.5px solid #D4AF37', borderRadius: 'inherit' }}
+        aria-hidden="true"
+      />
+      <span className="num">0{category._idx + 1}</span>
+      <StarSVG className="cat-star" />
+      <h3>{getLocalizedField(category, 'name', lang)}</h3>
+      <p>{getLocalizedField(category, 'description', lang)}</p>
+      <div className="footer-row">
         <span>{lang === 'fr' ? 'En savoir plus' : 'Learn more'}</span>
-        <ArrowRight className="w-4 h-4" />
+        <ArrowRight className="go w-4 h-4" />
       </div>
-    </motion.div>
+    </motion.button>
   )
 }
 
@@ -80,55 +77,76 @@ export default function CategoriesSection() {
   }
 
   return (
-    <section id="categories" className="py-16 md:py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="categories"
+      className="aei-section"
+      style={{ background: '#0d0c09' }}
+    >
+      <div className="aei-container">
         {/* Section header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-14"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-80px' }}
+          className="mb-16"
         >
-          <div className="inline-flex items-center gap-2 bg-[#D4AF37]/10 border border-[#D4AF37]/20 rounded-full px-4 py-1.5 mb-4">
-            <Award className="w-4 h-4 text-[#D4AF37]" />
-            <span className="text-[#D4AF37] text-xs font-bold tracking-widest uppercase">
-              {language === 'fr' ? 'Les Prix' : 'The Awards'}
-            </span>
-          </div>
-          <h2 className="section-heading">{t('categories.title')}</h2>
-          <p className="section-subheading">{t('categories.subtitle')}</p>
-          <div className="gold-line mx-auto mt-6" />
+          <span className="eyebrow mb-4 block">
+            {language === 'fr' ? 'Les Prix' : 'The Awards'}
+          </span>
+          <h2
+            className="display mt-3"
+            style={{ fontSize: 'clamp(34px,4.4vw,60px)', color: '#f1ebdc' }}
+          >
+            {t('categories.title')}
+          </h2>
+          {/* Gold animated underline */}
+          <motion.span
+            variants={goldLine}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="block h-px mt-4 origin-left"
+            style={{ background: 'linear-gradient(90deg, transparent, #D4AF37, transparent)', maxWidth: '200px' }}
+          />
+          <p className="lead mt-4">{t('categories.subtitle')}</p>
         </motion.div>
 
-        {/* Loading state */}
+        {/* Loading skeleton */}
         {loading && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="cats-grid">
             {[...Array(6)].map((_, i) => (
-              <div key={i} className="h-48 bg-slate-100 rounded-2xl animate-pulse" />
+              <div key={i} className="cat-card opacity-40" style={{ minHeight: 280 }}>
+                <div className="w-12 h-3 bg-[rgba(214,188,134,.1)] rounded mb-7" />
+                <div className="w-3/4 h-6 bg-[rgba(214,188,134,.1)] rounded mb-3" />
+                <div className="w-full h-3 bg-[rgba(214,188,134,.06)] rounded" />
+              </div>
             ))}
           </div>
         )}
 
-        {/* Categories grid */}
+        {/* Categories grid — stagger container */}
         {!loading && categories.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <motion.div
+            className="cats-grid"
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-80px' }}
+          >
             {categories.map((cat, i) => (
               <CategoryCard
                 key={cat.id}
-                category={cat}
+                category={{ ...cat, _idx: i }}
                 lang={language}
                 onClick={() => setSelectedCategory(cat)}
-                index={i}
               />
             ))}
-          </div>
+          </motion.div>
         )}
 
-        {/* Empty state */}
         {!loading && categories.length === 0 && (
-          <div className="text-center py-20 text-slate-400">
-            <Award className="w-12 h-12 mx-auto mb-4 opacity-30" />
+          <div className="text-center py-20 text-[#8a8474]">
             <p>{t('common.noData')}</p>
           </div>
         )}
@@ -140,22 +158,28 @@ export default function CategoriesSection() {
           {selectedCategory && (
             <>
               <DialogHeader>
-                <div className="w-14 h-14 rounded-2xl bg-[#D4AF37]/10 flex items-center justify-center mb-4">
-                  {selectedCategory.icon_url ? (
-                    <img src={selectedCategory.icon_url} alt="" className="w-8 h-8 object-contain" />
-                  ) : (
-                    <Award className="w-7 h-7 text-[#D4AF37]" />
-                  )}
-                </div>
-                <DialogTitle className="text-2xl">
+                <StarSVG className="w-9 h-9 text-[#c9a86a] mb-5" />
+                <p
+                  className="text-[#c9a86a] text-[13px] tracking-[.04em] mb-2"
+                  style={{ fontFamily: "'Cormorant Garamond', serif", fontStyle: 'italic' }}
+                >
+                  {categories.indexOf(selectedCategory) >= 0
+                    ? `0${categories.indexOf(selectedCategory) + 1}`
+                    : ''}
+                </p>
+                <DialogTitle>
                   {getLocalizedField(selectedCategory, 'name', language)}
                 </DialogTitle>
               </DialogHeader>
               <div className="mt-4">
-                <div className="w-12 h-0.5 bg-[#D4AF37] rounded-full mb-4" />
-                <p className="text-slate-600 leading-relaxed">
+                <p className="text-[#c9c3b3] text-[15.5px] leading-relaxed">
                   {getLocalizedField(selectedCategory, 'description', language)}
                 </p>
+                <span
+                  className="inline-flex mt-4 px-3 py-1.5 border border-[rgba(214,188,134,.28)] rounded-full text-[10px] tracking-[.22em] uppercase text-[#c9a86a]"
+                >
+                  {language === 'fr' ? 'Catégorie' : 'Category'}
+                </span>
               </div>
               <div className="flex gap-3 mt-6">
                 <Button onClick={scrollToApply} className="flex-1">

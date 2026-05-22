@@ -43,16 +43,25 @@ export default function AdminVision() {
     }
   }
 
-  if (loading) return <div className="p-6 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-[#D4AF37]" /></div>
+  if (loading) return (
+    <div className="p-6 flex items-center justify-center">
+      <Loader2 className="w-6 h-6 animate-spin text-[#c9a86a]" />
+    </div>
+  )
 
   return (
     <div className="p-6 space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Contenu Vision</h1>
-        <p className="text-slate-500 text-sm mt-1">Éditez la section Vision de la page d'accueil</p>
+        <h1
+          className="text-[28px] font-normal text-[#f1ebdc]"
+          style={{ fontFamily: "'Cormorant Garamond', serif" }}
+        >
+          Contenu Vision
+        </h1>
+        <p className="text-[#8a8474] text-[11px] tracking-[.18em] uppercase mt-1">Éditez la section Vision de la page d'accueil</p>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+      <div className="p-6" style={{ background: '#131108', border: '1px solid rgba(214,188,134,.14)' }}>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
@@ -78,10 +87,10 @@ export default function AdminVision() {
               type="file"
               accept="image/*"
               onChange={(e) => setImageFile(e.target.files[0])}
-              className="block w-full text-sm text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#D4AF37]/10 file:text-[#D4AF37]"
+              className="block w-full text-sm text-[#8a8474] file:mr-3 file:py-1.5 file:px-3 file:border file:border-[rgba(214,188,134,.28)] file:text-xs file:font-medium file:text-[#c9a86a] file:bg-transparent hover:file:bg-[rgba(201,168,106,.06)] transition-all"
             />
             {vision?.image_url && !imageFile && (
-              <img src={vision.image_url} alt="" className="w-32 h-20 object-cover rounded-xl mt-2" />
+              <img src={vision.image_url} alt="" className="w-32 h-20 object-cover mt-2" style={{ border: '1px solid rgba(214,188,134,.14)' }} />
             )}
           </div>
           <Button type="submit" disabled={isSubmitting || uploading}>

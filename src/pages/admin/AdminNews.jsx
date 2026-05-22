@@ -102,48 +102,56 @@ export default function AdminNews() {
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Actualités</h1>
-          <p className="text-slate-500 text-sm mt-1">{news.length} articles</p>
+          <h1
+            className="text-[28px] font-normal text-[#f1ebdc]"
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          >
+            Actualités
+          </h1>
+          <p className="text-[#8a8474] text-[11px] tracking-[.18em] uppercase mt-1">{news.length} articles</p>
         </div>
         <Button onClick={openCreate}><Plus className="w-4 h-4 mr-2" /> Ajouter</Button>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+      <div style={{ background: '#131108', border: '1px solid rgba(214,188,134,.14)' }}>
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-100">
-                <th className="text-left px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Titre FR</th>
-                <th className="text-left px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Images</th>
-                <th className="text-left px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Date</th>
-                <th className="text-right px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Actions</th>
+              <tr style={{ background: '#181510', borderBottom: '1px solid rgba(214,188,134,.14)' }}>
+                <th className="text-left px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Titre FR</th>
+                <th className="text-left px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Images</th>
+                <th className="text-left px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Date</th>
+                <th className="text-right px-6 py-3 text-[10px] font-medium uppercase tracking-[.22em] text-[#8a8474]">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-50">
-              {loading && <tr><td colSpan={4} className="px-6 py-12 text-center"><Loader2 className="w-6 h-6 animate-spin mx-auto text-slate-300" /></td></tr>}
-              {!loading && news.length === 0 && <tr><td colSpan={4} className="px-6 py-12 text-center text-slate-400">Aucun article</td></tr>}
+            <tbody className="divide-y divide-[rgba(214,188,134,.08)]">
+              {loading && <tr><td colSpan={4} className="px-6 py-12 text-center"><Loader2 className="w-5 h-5 animate-spin mx-auto text-[#8a8474]" /></td></tr>}
+              {!loading && news.length === 0 && <tr><td colSpan={4} className="px-6 py-12 text-center text-[#8a8474] text-sm">Aucun article</td></tr>}
               {news.map((article) => (
-                <tr key={article.id} className="hover:bg-slate-50/50 transition-colors">
+                <tr key={article.id} className="hover:bg-[rgba(201,168,106,.03)] transition-colors">
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
                       {article.news_images?.[0]?.image_url ? (
-                        <img src={article.news_images[0].image_url} alt="" className="w-10 h-10 rounded-lg object-cover flex-shrink-0" />
+                        <img src={article.news_images[0].image_url} alt="" className="w-10 h-10 object-cover flex-shrink-0" style={{ border: '1px solid rgba(214,188,134,.14)' }} />
                       ) : (
-                        <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center flex-shrink-0">
-                          <Newspaper className="w-5 h-5 text-slate-300" />
+                        <div
+                          className="w-10 h-10 flex items-center justify-center flex-shrink-0"
+                          style={{ border: '1px solid rgba(214,188,134,.14)', background: '#181510' }}
+                        >
+                          <Newspaper className="w-4 h-4 text-[#8a8474]" />
                         </div>
                       )}
-                      <span className="font-medium text-slate-900 text-sm line-clamp-1">{article.title_fr}</span>
+                      <span className="font-medium text-[#f1ebdc] text-sm line-clamp-1">{article.title_fr}</span>
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-slate-600 text-sm">{article.news_images?.length || 0}</td>
-                  <td className="px-6 py-4 text-slate-500 text-sm">{formatDate(article.published_at)}</td>
+                  <td className="px-6 py-4 text-[#8a8474] text-sm">{article.news_images?.length || 0}</td>
+                  <td className="px-6 py-4 text-[#8a8474] text-sm">{formatDate(article.published_at)}</td>
                   <td className="px-6 py-4 text-right">
                     <div className="flex items-center justify-end gap-2">
-                      <button onClick={() => openEdit(article)} className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+                      <button onClick={() => openEdit(article)} className="p-1.5 text-[#8a8474] hover:text-[#c9c3b3] transition-colors">
                         <Pencil className="w-4 h-4" />
                       </button>
-                      <button onClick={() => handleDelete(article.id)} className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors">
+                      <button onClick={() => handleDelete(article.id)} className="p-1.5 text-[#8a8474] hover:text-[#fc8181] transition-colors">
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
@@ -158,7 +166,7 @@ export default function AdminNews() {
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>{editItem ? 'Modifier l\'article' : 'Nouvel article'}</DialogTitle>
+            <DialogTitle>{editItem ? "Modifier l'article" : 'Nouvel article'}</DialogTitle>
           </DialogHeader>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 mt-4">
             <div className="grid grid-cols-2 gap-3">
@@ -191,11 +199,11 @@ export default function AdminNews() {
                 <div className="flex flex-wrap gap-2">
                   {existingImages.map((img) => (
                     <div key={img.id} className="relative group">
-                      <img src={img.image_url} alt="" className="w-20 h-20 rounded-xl object-cover border border-slate-200" />
+                      <img src={img.image_url} alt="" className="w-20 h-20 object-cover" style={{ border: '1px solid rgba(214,188,134,.14)' }} />
                       <button
                         type="button"
                         onClick={() => removeExistingImage(img.id)}
-                        className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-500 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-[#fc8181] text-[#0d0c09] rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
                       >
                         <X className="w-3 h-3" />
                       </button>
@@ -212,13 +220,17 @@ export default function AdminNews() {
                 accept="image/*"
                 multiple
                 onChange={(e) => setImageFiles(Array.from(e.target.files))}
-                className="block w-full text-sm text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#D4AF37]/10 file:text-[#D4AF37]"
+                className="block w-full text-sm text-[#8a8474] file:mr-3 file:py-1.5 file:px-3 file:border file:border-[rgba(214,188,134,.28)] file:text-xs file:font-medium file:text-[#c9a86a] file:bg-transparent hover:file:bg-[rgba(201,168,106,.06)] transition-all"
               />
               {imageFiles.length > 0 && (
                 <div className="flex flex-wrap gap-2 mt-2">
                   {imageFiles.map((f, i) => (
-                    <div key={i} className="flex items-center gap-1 bg-slate-50 rounded-lg px-2 py-1 text-xs text-slate-600">
-                      <Image className="w-3 h-3 text-[#D4AF37]" />
+                    <div
+                      key={i}
+                      className="flex items-center gap-1 px-2 py-1 text-xs text-[#8a8474]"
+                      style={{ border: '1px solid rgba(214,188,134,.14)', background: '#181510' }}
+                    >
+                      <Image className="w-3 h-3 text-[#c9a86a]" />
                       {f.name}
                     </div>
                   ))}

@@ -62,38 +62,50 @@ export default function AdminJury() {
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Membres du Jury</h1>
-          <p className="text-slate-500 text-sm mt-1">Gérez les membres du jury</p>
+          <h1
+            className="text-[28px] font-normal text-[#f1ebdc]"
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          >
+            Membres du Jury
+          </h1>
+          <p className="text-[#8a8474] text-[11px] tracking-[.18em] uppercase mt-1">Gérez les membres du jury</p>
         </div>
         <Button onClick={openCreate}><Plus className="w-4 h-4 mr-2" /> Ajouter</Button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {loading && [...Array(6)].map((_, i) => <div key={i} className="h-40 bg-slate-100 rounded-2xl animate-pulse" />)}
+        {loading && [...Array(6)].map((_, i) => (
+          <div key={i} className="h-36 opacity-30" style={{ background: '#131108', border: '1px solid rgba(214,188,134,.14)' }} />
+        ))}
         {!loading && members.length === 0 && (
-          <div className="col-span-full text-center py-12 text-slate-400">Aucun membre du jury</div>
+          <div className="col-span-full text-center py-12 text-[#8a8474] text-sm">Aucun membre du jury</div>
         )}
         {members.map((member) => (
-          <div key={member.id} className="bg-white rounded-2xl border border-slate-100 p-5 shadow-sm flex items-start gap-4">
-            <div className="w-14 h-14 rounded-xl overflow-hidden bg-slate-100 flex-shrink-0">
+          <div
+            key={member.id}
+            className="p-5 flex items-start gap-4"
+            style={{ background: '#131108', border: '1px solid rgba(214,188,134,.14)' }}
+          >
+            <div
+              className="w-14 h-14 overflow-hidden flex-shrink-0 flex items-center justify-center"
+              style={{ border: '1px solid rgba(214,188,134,.14)', background: '#181510' }}
+            >
               {member.photo_url ? (
                 <img src={member.photo_url} alt={member.name} className="w-full h-full object-cover" />
               ) : (
-                <div className="w-full h-full flex items-center justify-center">
-                  <User className="w-6 h-6 text-slate-300" />
-                </div>
+                <User className="w-6 h-6 text-[#8a8474]" />
               )}
             </div>
             <div className="flex-1 min-w-0">
-              <div className="font-semibold text-slate-900 truncate">{member.name}</div>
-              <div className="text-[#D4AF37] text-xs mt-0.5 truncate">{member.title_fr}</div>
-              <div className="text-slate-400 text-xs mt-1 line-clamp-2">{member.bio_fr}</div>
+              <div className="font-medium text-[#f1ebdc] text-sm truncate">{member.name}</div>
+              <div className="text-[#c9a86a] text-[11px] tracking-[.1em] mt-0.5 truncate">{member.title_fr}</div>
+              <div className="text-[#8a8474] text-xs mt-1 line-clamp-2">{member.bio_fr}</div>
             </div>
             <div className="flex flex-col gap-1 flex-shrink-0">
-              <button onClick={() => openEdit(member)} className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+              <button onClick={() => openEdit(member)} className="p-1.5 text-[#8a8474] hover:text-[#c9c3b3] transition-colors">
                 <Pencil className="w-3.5 h-3.5" />
               </button>
-              <button onClick={() => handleDelete(member.id)} className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors">
+              <button onClick={() => handleDelete(member.id)} className="p-1.5 text-[#8a8474] hover:text-[#fc8181] transition-colors">
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -139,10 +151,10 @@ export default function AdminJury() {
                 type="file"
                 accept="image/*"
                 onChange={(e) => setPhotoFile(e.target.files[0])}
-                className="block w-full text-sm text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#D4AF37]/10 file:text-[#D4AF37]"
+                className="block w-full text-sm text-[#8a8474] file:mr-3 file:py-1.5 file:px-3 file:border file:border-[rgba(214,188,134,.28)] file:text-xs file:font-medium file:text-[#c9a86a] file:bg-transparent hover:file:bg-[rgba(201,168,106,.06)] transition-all"
               />
               {editItem?.photo_url && !photoFile && (
-                <img src={editItem.photo_url} alt="" className="w-12 h-12 rounded-xl object-cover mt-2" />
+                <img src={editItem.photo_url} alt="" className="w-12 h-12 object-cover mt-2" style={{ border: '1px solid rgba(214,188,134,.14)' }} />
               )}
             </div>
             <DialogFooter className="gap-2 pt-2">

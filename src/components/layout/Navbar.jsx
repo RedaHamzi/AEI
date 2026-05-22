@@ -2,8 +2,18 @@ import React, { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
-import { Menu, X, Globe, ChevronDown } from 'lucide-react'
 import { useAppStore } from '../../stores/appStore'
+
+function StarMark({ className = '' }) {
+  return (
+    <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M50 4 L58 30 L84 22 L70 44 L96 50 L70 56 L84 78 L58 70 L50 96 L42 70 L16 78 L30 56 L4 50 L30 44 L16 22 L42 30 Z"
+      />
+    </svg>
+  )
+}
 
 export default function Navbar() {
   const { t } = useTranslation()
@@ -11,13 +21,16 @@ export default function Navbar() {
   const location = useLocation()
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileOpen, setIsMobileOpen] = useState(false)
-  const [langOpen, setLangOpen] = useState(false)
-
-  const isHomepage = location.pathname === '/'
+  const [scrollPct, setScrollPct] = useState(0)
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', handleScroll)
+    const handleScroll = () => {
+      const sy = window.scrollY
+      setIsScrolled(sy > 20)
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+      setScrollPct(maxScroll > 0 ? (sy / maxScroll) * 100 : 0)
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
@@ -34,162 +47,178 @@ export default function Navbar() {
   const handleNavClick = (e, section) => {
     if (section && location.pathname === '/') {
       e.preventDefault()
-      const el = document.getElementById(section)
-      if (el) el.scrollIntoView({ behavior: 'smooth' })
+      document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' })
     }
     setIsMobileOpen(false)
   }
 
-  const isActive = (href) => {
-    if (href === '/') return location.pathname === '/'
-    return location.hash === href.split('#')[1] ? `#${location.hash}` : false
+  const handleApplyClick = (e) => {
+    if (location.pathname === '/') {
+      e.preventDefault()
+      document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth' })
+    }
+    setIsMobileOpen(false)
   }
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled || !isHomepage
-          ? 'bg-[#0F172A]/95 backdrop-blur-md shadow-xl border-b border-white/10'
-          : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-lg bg-[#D4AF37] flex items-center justify-center font-bold text-slate-900 text-lg group-hover:scale-110 transition-transform duration-200">
-              A
-            </div>
-            <div>
-              <div className="text-white font-bold text-lg leading-none tracking-wide">AEI Awards</div>
-              <div className="text-[#D4AF37] text-xs tracking-widest uppercase">Excellence & Innovation</div>
-            </div>
-          </Link>
+    <>
+      {/* Scroll progress */}
+      <div
+        className="scroll-progress"
+        style={{ width: `${scrollPct}%` }}
+        aria-hidden="true"
+      />
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                to={link.href}
-                onClick={(e) => handleNavClick(e, link.section)}
-                className="relative text-slate-300 hover:text-white transition-colors duration-200 font-medium text-sm group"
+      <header
+        className={`sticky top-0 z-50 transition-all duration-300 ${
+          isScrolled
+            ? 'backdrop-blur-[14px] saturate-[120%] bg-[rgba(13,12,9,.85)] border-b border-[rgba(214,188,134,.14)]'
+            : 'backdrop-blur-[14px] saturate-[120%] bg-[rgba(13,12,9,.55)] border-b border-transparent'
+        }`}
+      >
+        <div className="max-w-[1240px] mx-auto px-[clamp(20px,4vw,56px)]">
+          <div className="flex items-center justify-between h-[76px]">
+
+            {/* Brand */}
+            <Link to="/" className="inline-flex items-center gap-3">
+              <StarMark className="w-[22px] h-[22px] text-[#c9a86a] flex-shrink-0" />
+              <span
+                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                className="font-semibold text-[18px] tracking-[.14em] text-[#f1ebdc] uppercase whitespace-nowrap"
               >
-                {link.label}
-                <motion.span
-                  className="absolute -bottom-1 left-0 h-0.5 bg-[#D4AF37] rounded-full"
-                  initial={{ width: 0 }}
-                  whileHover={{ width: '100%' }}
-                  transition={{ duration: 0.2 }}
-                />
-              </Link>
-            ))}
-          </div>
-
-          {/* Right side */}
-          <div className="hidden md:flex items-center gap-4">
-            {/* Language Switcher */}
-            <div className="relative">
-              <button
-                onClick={() => setLangOpen(!langOpen)}
-                className="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors duration-200 text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-white/10"
+                AEI Awards
+              </span>
+              <i
+                className="not-italic text-[#8a8474] text-[10px] tracking-[.3em] ml-1 pl-3 border-l border-[rgba(214,188,134,.28)] hidden sm:inline"
+                style={{ fontFamily: "'Manrope', system-ui, sans-serif" }}
               >
-                <Globe className="w-4 h-4" />
-                <span className="uppercase">{language}</span>
-                <ChevronDown className={`w-3 h-3 transition-transform ${langOpen ? 'rotate-180' : ''}`} />
-              </button>
-              <AnimatePresence>
-                {langOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    className="absolute right-0 top-full mt-2 bg-[#1E293B] border border-white/10 rounded-xl shadow-2xl overflow-hidden"
-                  >
-                    {['fr', 'en'].map((lang) => (
-                      <button
-                        key={lang}
-                        onClick={() => { setLanguage(lang); setLangOpen(false) }}
-                        className={`block w-full px-5 py-2.5 text-sm text-left hover:bg-white/10 transition-colors ${
-                          language === lang ? 'text-[#D4AF37] font-semibold' : 'text-slate-300'
-                        }`}
-                      >
-                        {lang === 'fr' ? 'Français' : 'English'}
-                      </button>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* CTA */}
-            <Link
-              to="/#apply"
-              onClick={(e) => {
-                if (location.pathname === '/') {
-                  e.preventDefault()
-                  document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth' })
-                }
-              }}
-              className="bg-[#D4AF37] text-slate-900 hover:bg-[#B8960C] font-semibold rounded-full px-5 py-2 text-sm transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg"
-            >
-              {t('nav.apply')}
+                ALGIERS · MMXXVI
+              </i>
             </Link>
-          </div>
 
-          {/* Mobile menu button */}
-          <button
-            onClick={() => setIsMobileOpen(!isMobileOpen)}
-            className="md:hidden text-white p-2 rounded-lg hover:bg-white/10 transition-colors"
-            aria-label="Toggle menu"
-          >
-            {isMobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-[#0F172A]/98 backdrop-blur-md border-t border-white/10"
-          >
-            <div className="px-4 py-4 space-y-2">
+            {/* Desktop nav links */}
+            <ul className="hidden lg:flex gap-9 list-none m-0 p-0">
               {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  to={link.href}
-                  onClick={(e) => handleNavClick(e, link.section)}
-                  className="block px-4 py-3 text-slate-300 hover:text-white hover:bg-white/10 rounded-xl transition-all duration-200 font-medium"
-                >
-                  {link.label}
-                </Link>
+                <li key={link.href}>
+                  <Link
+                    to={link.href}
+                    onClick={(e) => handleNavClick(e, link.section)}
+                    className="text-[13px] tracking-[.04em] text-[#c9c3b3]"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
               ))}
-              <div className="flex items-center gap-2 pt-2 border-t border-white/10 mt-2">
+            </ul>
+
+            {/* Right side: lang toggle + CTA */}
+            <div className="hidden md:flex items-center gap-[14px]">
+              {/* Language pill */}
+              <div className="inline-flex items-center border border-[rgba(214,188,134,.28)] rounded-full p-[3px] bg-[rgba(0,0,0,.2)]">
                 {['fr', 'en'].map((lang) => (
                   <button
                     key={lang}
                     onClick={() => setLanguage(lang)}
-                    className={`flex-1 py-2 rounded-xl text-sm font-medium transition-all ${
+                    aria-pressed={language === lang}
+                    className={`text-[11px] tracking-[.14em] font-medium px-3 py-[7px] rounded-full transition-colors duration-[250ms] uppercase ${
                       language === lang
-                        ? 'bg-[#D4AF37] text-slate-900'
-                        : 'text-slate-400 hover:text-white hover:bg-white/10'
+                        ? 'bg-[#c9a86a] text-[#0d0c09]'
+                        : 'text-[#8a8474] bg-transparent'
                     }`}
                   >
-                    {lang === 'fr' ? 'FR' : 'EN'}
+                    {lang}
                   </button>
                 ))}
               </div>
+
+              {/* CTA */}
+              <Link
+                to="/#apply"
+                onClick={handleApplyClick}
+                className="inline-flex items-center gap-2 text-[13px] font-medium tracking-[.12em] uppercase px-[22px] py-[14px] rounded-full bg-[#c9a86a] text-[#0d0c09] border border-transparent"
+              >
+                {t('nav.apply')}
+              </Link>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+
+            {/* Mobile hamburger */}
+            <button
+              onClick={() => setIsMobileOpen(!isMobileOpen)}
+              className="md:hidden flex flex-col gap-[5px] w-9 h-9 items-center justify-center bg-transparent border-0"
+              aria-label="Toggle menu"
+            >
+              <span
+                className="w-[22px] h-px bg-[#f1ebdc] transition-transform duration-300 origin-center"
+                style={isMobileOpen ? { transform: 'translateY(3px) rotate(45deg)' } : {}}
+              />
+              <span
+                className="w-[22px] h-px bg-[#f1ebdc] transition-opacity duration-300"
+                style={isMobileOpen ? { opacity: 0 } : {}}
+              />
+              <span
+                className="w-[22px] h-px bg-[#f1ebdc] transition-transform duration-300 origin-center"
+                style={isMobileOpen ? { transform: 'translateY(-3px) rotate(-45deg)' } : {}}
+              />
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile menu */}
+        <AnimatePresence>
+          {isMobileOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.3 }}
+              className="md:hidden fixed inset-x-0 top-[76px] bottom-0 bg-[#0d0c09] border-t border-[rgba(214,188,134,.14)] z-50 px-[clamp(20px,4vw,56px)] py-8 overflow-y-auto"
+            >
+              {/* Stagger nav links */}
+              <motion.ul
+                className="list-none m-0 p-0 grid gap-1"
+                initial="hidden"
+                animate="visible"
+                variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } } }}
+              >
+                {navLinks.map((link) => (
+                  <motion.li
+                    key={link.href}
+                    variants={{ hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } } }}
+                  >
+                    <motion.div whileTap={{ scale: 0.97, x: 4 }} transition={{ type: 'spring', stiffness: 400 }}>
+                      <Link
+                        to={link.href}
+                        onClick={(e) => handleNavClick(e, link.section)}
+                        className="block text-[28px] py-[14px] border-b border-[rgba(214,188,134,.14)] text-[#f1ebdc]"
+                        style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                      >
+                        {link.label}
+                      </Link>
+                    </motion.div>
+                  </motion.li>
+                ))}
+              </motion.ul>
+              {/* Mobile lang toggle */}
+              <div className="inline-flex items-center border border-[rgba(214,188,134,.28)] rounded-full p-[3px] bg-[rgba(0,0,0,.2)] mt-8">
+                {['fr', 'en'].map((lang) => (
+                  <button
+                    key={lang}
+                    onClick={() => setLanguage(lang)}
+                    aria-pressed={language === lang}
+                    className={`text-[11px] tracking-[.14em] font-medium px-3 py-[7px] rounded-full transition-colors duration-[250ms] uppercase ${
+                      language === lang
+                        ? 'bg-[#c9a86a] text-[#0d0c09]'
+                        : 'text-[#8a8474] bg-transparent'
+                    }`}
+                  >
+                    {lang}
+                  </button>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+    </>
   )
 }

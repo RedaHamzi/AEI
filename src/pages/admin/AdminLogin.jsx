@@ -9,6 +9,17 @@ import { Button } from '../../components/ui/button'
 import { Input } from '../../components/ui/input'
 import { Label } from '../../components/ui/label'
 
+function StarMark() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+      <path
+        d="M16 2 L17.8 10.4 L25.7 6.3 L21.6 14.2 L30 16 L21.6 17.8 L25.7 25.7 L17.8 21.6 L16 30 L14.2 21.6 L6.3 25.7 L10.4 17.8 L2 16 L10.4 14.2 L6.3 6.3 L14.2 10.4 Z"
+        fill="#c9a86a"
+      />
+    </svg>
+  )
+}
+
 export default function AdminLogin() {
   const navigate = useNavigate()
   const { login } = useAuthStore()
@@ -28,59 +39,69 @@ export default function AdminLogin() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0F172A] flex items-center justify-center p-4">
-      {/* Background */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full border border-[#D4AF37]/5" />
-        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 rounded-full border border-[#D4AF37]/10" />
-        <div className="absolute top-0 right-1/3 w-[400px] h-[400px] rounded-full bg-[#D4AF37]/3 blur-3xl" />
+    <div className="min-h-screen flex items-center justify-center p-4" style={{ background: '#0d0c09' }}>
+      {/* Background glows */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(201,168,106,.06) 0%, transparent 70%)' }} />
+        <div className="absolute bottom-0 right-0 w-[300px] h-[300px]" style={{ background: 'radial-gradient(circle, rgba(201,168,106,.04) 0%, transparent 70%)' }} />
       </div>
 
       <motion.div
-        initial={{ opacity: 0, y: 20, scale: 0.95 }}
+        initial={{ opacity: 0, y: 20, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.5 }}
-        className="relative w-full max-w-md"
+        className="relative w-full max-w-sm"
       >
         {/* Logo */}
-        <div className="text-center mb-8">
-          <div className="w-16 h-16 rounded-2xl bg-[#D4AF37] flex items-center justify-center font-bold text-slate-900 text-2xl mx-auto mb-4">
-            A
+        <div className="text-center mb-10">
+          <div
+            className="w-16 h-16 flex items-center justify-center mx-auto mb-5"
+            style={{ border: '1px solid rgba(214,188,134,.28)', background: 'rgba(201,168,106,.06)' }}
+          >
+            <StarMark />
           </div>
-          <h1 className="text-2xl font-bold text-white">Administration</h1>
-          <p className="text-slate-400 mt-1 text-sm">AEI Awards Panel</p>
+          <h1
+            className="text-[28px] font-normal text-[#f1ebdc] mb-1"
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          >
+            Administration
+          </h1>
+          <p className="text-[#8a8474] text-[11px] tracking-[.22em] uppercase">AEI Awards Panel</p>
         </div>
 
-        <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8">
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+        <div
+          className="p-8"
+          style={{ background: '#131108', border: '1px solid rgba(214,188,134,.14)' }}
+        >
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
             <div className="space-y-2">
-              <Label htmlFor="email" className="text-slate-300">Email</Label>
+              <Label htmlFor="email">Email</Label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+                <Mail className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8a8474]" />
                 <Input
                   id="email"
                   type="email"
                   {...register('email', { required: 'Email requis' })}
                   placeholder="admin@aeiawards.dz"
-                  className="bg-white/10 border-white/20 text-white placeholder:text-slate-500 focus:border-[#D4AF37] pl-10"
+                  className="pl-6"
                 />
               </div>
-              {errors.email && <p className="text-red-400 text-xs">{errors.email.message}</p>}
+              {errors.email && <p className="text-[#fc8181] text-xs">{errors.email.message}</p>}
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="password" className="text-slate-300">Mot de passe</Label>
+              <Label htmlFor="password">Mot de passe</Label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+                <Lock className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8a8474]" />
                 <Input
                   id="password"
                   type="password"
                   {...register('password', { required: 'Mot de passe requis' })}
                   placeholder="••••••••"
-                  className="bg-white/10 border-white/20 text-white placeholder:text-slate-500 focus:border-[#D4AF37] pl-10"
+                  className="pl-6"
                 />
               </div>
-              {errors.password && <p className="text-red-400 text-xs">{errors.password.message}</p>}
+              {errors.password && <p className="text-[#fc8181] text-xs">{errors.password.message}</p>}
             </div>
 
             <Button type="submit" size="lg" className="w-full mt-2" disabled={isSubmitting}>
@@ -93,7 +114,7 @@ export default function AdminLogin() {
           </form>
         </div>
 
-        <p className="text-center text-slate-500 text-xs mt-6">
+        <p className="text-center text-[#8a8474] text-[10px] tracking-[.18em] uppercase mt-6">
           Accès réservé aux administrateurs AEI Awards
         </p>
       </motion.div>

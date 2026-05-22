@@ -1,0 +1,2202 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-i18n="meta.title">AEI Awards — Prix de l'Excellence et de l'Innovation en Algérie</title>
+<meta name="description" data-i18n="meta.desc" content="AEI Awards — la distinction nationale qui célèbre l'excellence et l'innovation des entreprises, talents et initiatives algériens. Édition 2026, Alger." />
+<meta name="theme-color" content="#0d0c09" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<template id="__bundler_thumbnail" data-bg-color="#0d0c09">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#0d0c09"/>
+    <g transform="translate(600 400)" fill="#c9a86a">
+      <path d="M0,-220 L42,-66 L196,-110 L100,18 L220,50 L100,82 L196,210 L42,90 L0,260 L-42,90 L-196,210 L-100,82 L-220,50 L-100,18 L-196,-110 L-42,-66 Z" opacity="0.95"/>
+      <circle r="14" fill="#0d0c09"/>
+      <circle r="5" fill="#c9a86a"/>
+    </g>
+    <text x="600" y="700" text-anchor="middle" font-family="serif" font-size="42" letter-spacing="14" fill="#f1ebdc">AEI AWARDS</text>
+    <text x="600" y="740" text-anchor="middle" font-family="sans-serif" font-size="14" letter-spacing="8" fill="#c9a86a">ALGIERS · MMXXVI</text>
+  </svg>
+</template>
+<style>
+  /* =========================================================
+     AEI Awards — base tokens
+     ========================================================= */
+  :root {
+    --bg:        #0d0c09;        /* deep warm charcoal */
+    --bg-2:      #131108;        /* card surface */
+    --bg-3:      #181510;        /* raised surface */
+    --line:      rgba(214,188,134,.14);
+    --line-2:    rgba(214,188,134,.28);
+    --ivory:     #f1ebdc;        /* primary text */
+    --ivory-dim: #c9c3b3;        /* secondary text */
+    --ivory-mut: #8a8474;        /* muted text */
+    --gold:      #c9a86a;        /* champagne gold */
+    --gold-hi:   #e3c98e;        /* gold highlight */
+    --gold-deep: #8d7036;        /* deep gold */
+
+    --shadow-1: 0 1px 0 rgba(255,255,255,.04) inset, 0 30px 60px -30px rgba(0,0,0,.6);
+    --radius:   2px;
+    --container: 1240px;
+    --gutter: clamp(20px, 4vw, 56px);
+
+    --serif: "Cormorant Garamond", "Times New Roman", serif;
+    --sans:  "Manrope", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+
+  *,*::before,*::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *,*::before,*::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-weight: 400;
+    color: var(--ivory);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    line-height: 1.55;
+  }
+
+  /* Subtle grain overlay across the entire page */
+  body::before {
+    content:"";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: .06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.95  0 0 0 0 0.9  0 0 0 0 0.78  0 0 0 0.9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  ::selection { background: var(--gold); color: var(--bg); }
+
+  a { color: inherit; text-decoration: none; }
+
+  img, svg { display: block; max-width: 100%; }
+
+  /* =========================================================
+     Typography
+     ========================================================= */
+  .display {
+    font-family: var(--serif);
+    font-weight: 500;
+    letter-spacing: -.01em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow::before {
+    content:"";
+    width: 28px; height: 1px;
+    background: var(--gold);
+    opacity: .7;
+  }
+  .lead {
+    font-size: clamp(16px, 1.15vw, 18px);
+    color: var(--ivory-dim);
+    line-height: 1.6;
+    max-width: 60ch;
+    text-wrap: pretty;
+  }
+
+  /* =========================================================
+     Layout
+     ========================================================= */
+  .container {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+  section { position: relative; }
+
+  /* Section heading block */
+  .sec-head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 64px;
+    align-items: end;
+  }
+  @media (min-width: 900px) {
+    .sec-head { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 64px; }
+    .sec-head .lead { justify-self: end; }
+  }
+  .sec-head h2 {
+    margin: 12px 0 0;
+    font-size: clamp(34px, 4.4vw, 60px);
+  }
+
+  /* =========================================================
+     Header / Nav
+     ========================================================= */
+  .scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold-deep), var(--gold-hi));
+    z-index: 200;
+    transition: width .05s linear;
+  }
+
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+    background: rgba(13,12,9,.55);
+    border-bottom: 1px solid transparent;
+    transition: background .3s var(--ease), border-color .3s var(--ease);
+  }
+  header.site.scrolled {
+    background: rgba(13,12,9,.85);
+    border-bottom-color: var(--line);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: .14em;
+    color: var(--ivory);
+    text-transform: uppercase;
+  }
+  .brand .mark { width: 22px; height: 22px; color: var(--gold); }
+  .brand b { font-weight: 600; }
+  .brand i {
+    font-style: normal;
+    color: var(--ivory-mut);
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: .3em;
+    margin-left: 4px;
+    padding-left: 12px;
+    border-left: 1px solid var(--line-2);
+  }
+
+  .nav-links {
+    display: none;
+    gap: 36px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a {
+    font-size: 13px;
+    letter-spacing: .04em;
+    color: var(--ivory-dim);
+    position: relative;
+    padding: 4px 0;
+    transition: color .2s var(--ease);
+  }
+  .nav-links a::after{
+    content:"";
+    position: absolute;
+    left: 0; right: 100%;
+    bottom: -2px;
+    height: 1px;
+    background: var(--gold);
+    transition: right .35s var(--ease);
+  }
+  .nav-links a:hover, .nav-links a:focus-visible { color: var(--ivory); }
+  .nav-links a:hover::after, .nav-links a:focus-visible::after { right: 0; }
+
+  @media (min-width: 980px) {
+    .nav-links { display: flex; }
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  /* Language toggle */
+  .lang {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    padding: 3px;
+    background: rgba(0,0,0,.2);
+  }
+  .lang button {
+    background: transparent;
+    border: 0;
+    color: var(--ivory-mut);
+    font: 500 11px/1 var(--sans);
+    letter-spacing: .14em;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color .25s var(--ease), background .25s var(--ease);
+  }
+  .lang button[aria-pressed="true"] {
+    color: var(--bg);
+    background: var(--gold);
+  }
+  .lang button:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font: 500 13px/1 var(--sans);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 14px 22px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform .25s var(--ease), background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+    white-space: nowrap;
+  }
+  .btn .arrow { width: 14px; height: 14px; transition: transform .35s var(--ease); }
+  .btn:hover .arrow { transform: translateX(3px); }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--bg);
+  }
+  .btn-primary:hover { background: var(--gold-hi); }
+  .btn-ghost {
+    color: var(--ivory);
+    border-color: var(--line-2);
+    background: transparent;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold-hi); }
+  .btn-sm { padding: 10px 16px; font-size: 11px; }
+  .btn:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+
+  .menu-btn {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 5px;
+    background: transparent;
+    border: 0;
+    width: 36px; height: 36px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .menu-btn span {
+    width: 22px; height: 1px; background: var(--ivory);
+    transition: transform .3s var(--ease), opacity .3s var(--ease);
+  }
+  @media (min-width: 980px){ .menu-btn { display: none; } }
+  body.menu-open .menu-btn span:nth-child(1){ transform: translateY(3px) rotate(45deg); }
+  body.menu-open .menu-btn span:nth-child(2){ opacity: 0; }
+  body.menu-open .menu-btn span:nth-child(3){ transform: translateY(-3px) rotate(-45deg); }
+
+  /* Mobile menu */
+  .mobile-menu {
+    position: fixed;
+    inset: 76px 0 0 0;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    transform: translateY(-8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s var(--ease), transform .3s var(--ease);
+    z-index: 99;
+    padding: 32px var(--gutter) 48px;
+  }
+  body.menu-open .mobile-menu { opacity: 1; transform: none; pointer-events: auto; }
+  .mobile-menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .mobile-menu a {
+    display: block;
+    font-family: var(--serif);
+    font-size: 28px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ivory);
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  @media (min-width: 980px){ .mobile-menu { display: none; } }
+
+  /* =========================================================
+     Hero
+     ========================================================= */
+  .hero {
+    position: relative;
+    padding: clamp(80px, 12vw, 160px) 0 clamp(80px, 10vw, 140px);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+  }
+  .hero-bg::before {
+    /* soft warm glow top-right */
+    content:"";
+    position: absolute;
+    width: 900px; height: 900px;
+    right: -260px; top: -340px;
+    background: radial-gradient(closest-side, rgba(201,168,106,.18), rgba(201,168,106,.06) 40%, transparent 70%);
+    filter: blur(10px);
+  }
+  .hero-bg::after {
+    /* soft cool glow bottom-left */
+    content:"";
+    position: absolute;
+    width: 700px; height: 700px;
+    left: -240px; bottom: -280px;
+    background: radial-gradient(closest-side, rgba(120,100,60,.18), transparent 70%);
+  }
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(241,235,220,.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(241,235,220,.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at 60% 30%, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at 60% 30%, black 30%, transparent 75%);
+  }
+
+  .hero-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  @media (min-width: 1000px) {
+    .hero-inner {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 80px;
+    }
+  }
+
+  .edition-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 14px 8px 10px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    font-size: 12px;
+    letter-spacing: .22em;
+    color: var(--ivory-dim);
+    text-transform: uppercase;
+    background: rgba(0,0,0,.25);
+  }
+  .edition-tag .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 4px rgba(201,168,106,.18);
+  }
+
+  .hero h1 {
+    margin: 28px 0 24px;
+    font-size: clamp(46px, 8vw, 112px);
+    letter-spacing: -.02em;
+    line-height: .98;
+  }
+  .hero h1 .it { font-style: italic; color: var(--gold-hi); font-weight: 500; }
+  .hero h1 .sep {
+    display: inline-block;
+    width: .18em;
+    height: .14em;
+    border-radius: 50%;
+    background: var(--gold);
+    transform: translateY(-.36em);
+    margin: 0 .12em;
+  }
+
+  .hero p.lead {
+    font-size: clamp(17px, 1.4vw, 20px);
+    max-width: 56ch;
+    margin: 0 0 40px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .hero-meta {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 32px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    max-width: 640px;
+  }
+  .hero-meta li { list-style: none; }
+  .hero-meta dt {
+    font-size: 10px; letter-spacing: .26em; text-transform: uppercase;
+    color: var(--ivory-mut); margin-bottom: 8px;
+  }
+  .hero-meta dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--ivory);
+  }
+
+  /* Hero medallion */
+  .medallion {
+    position: relative;
+    aspect-ratio: 1/1;
+    width: 100%;
+    max-width: 520px;
+    justify-self: end;
+  }
+  .medallion svg { width: 100%; height: 100%; }
+  .medallion .ring {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 1px solid var(--line-2);
+  }
+  .medallion .ring.r2 { inset: 28px; border-color: rgba(214,188,134,.18); }
+  .medallion .ring.r3 { inset: 64px; border-color: rgba(214,188,134,.14); }
+  .medallion .center {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    text-align: center;
+  }
+  .medallion .center .star { width: 38%; color: var(--gold); }
+  .medallion .center .label {
+    position: absolute;
+    bottom: 18%;
+    font-size: 10px;
+    letter-spacing: .42em;
+    color: var(--ivory-mut);
+    text-transform: uppercase;
+  }
+  .medallion .center .year {
+    position: absolute;
+    top: 18%;
+    font-family: var(--serif);
+    font-size: clamp(22px, 2vw, 28px);
+    letter-spacing: .12em;
+    color: var(--gold-hi);
+  }
+  .medallion .rot {
+    position: absolute; inset: -2%;
+    animation: spin 90s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Animations: hero load-in */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal.d1 { transition-delay: .05s; }
+  .reveal.d2 { transition-delay: .15s; }
+  .reveal.d3 { transition-delay: .25s; }
+  .reveal.d4 { transition-delay: .35s; }
+  .reveal.d5 { transition-delay: .45s; }
+  .reveal.d6 { transition-delay: .55s; }
+
+  /* =========================================================
+     Stats band
+     ========================================================= */
+  .stats {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: rgba(0,0,0,.18);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+  }
+  @media (min-width: 800px){ .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+  .stat {
+    padding: 48px 28px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  @media (min-width: 800px){
+    .stat { border-bottom: 0; }
+    .stat:nth-child(4) { border-right: 0; }
+  }
+  @media (max-width: 799px){
+    .stat:nth-child(2n){ border-right: 0; }
+    .stat:nth-child(n+3){ border-bottom: 0; }
+  }
+  .stat .num {
+    font-family: var(--serif);
+    font-size: clamp(46px, 5.5vw, 72px);
+    color: var(--gold-hi);
+    line-height: 1;
+    letter-spacing: -.02em;
+  }
+  .stat .num sup { font-size: .45em; color: var(--gold); margin-left: 2px; vertical-align: super; }
+  .stat .lbl {
+    margin-top: 14px;
+    font-size: 12px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--ivory-dim);
+  }
+
+  /* =========================================================
+     Vision
+     ========================================================= */
+  section.section {
+    padding: clamp(96px, 12vw, 160px) 0;
+  }
+  .vision-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 64px;
+  }
+  @media (min-width: 1000px) {
+    .vision-grid { grid-template-columns: 1fr 1fr; gap: 96px; align-items: start; }
+  }
+  .vision-pillars {
+    display: grid;
+    gap: 24px;
+  }
+  .pillar {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+  }
+  .pillar:last-child { border-bottom: 1px solid var(--line); }
+  .pillar .idx {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--gold);
+    font-size: 18px;
+    width: 32px;
+  }
+  .pillar h3 {
+    margin: 0 0 8px;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 24px;
+    color: var(--ivory);
+    letter-spacing: -.005em;
+  }
+  .pillar p {
+    margin: 0;
+    color: var(--ivory-dim);
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 46ch;
+  }
+
+  blockquote.pull {
+    margin: 0;
+    padding: 36px 0 0;
+    position: relative;
+  }
+  blockquote.pull::before {
+    content:"“";
+    position: absolute;
+    top: -28px; left: -12px;
+    font-family: var(--serif);
+    font-size: 140px;
+    color: var(--gold);
+    line-height: 1;
+    opacity: .35;
+  }
+  blockquote.pull p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ivory);
+    font-size: clamp(24px, 2.4vw, 34px);
+    line-height: 1.35;
+    margin: 0 0 24px;
+    text-wrap: balance;
+  }
+  blockquote.pull cite {
+    font-style: normal;
+    font-size: 12px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 12px;
+  }
+  blockquote.pull cite::before {
+    content:""; width: 28px; height: 1px; background: var(--gold);
+  }
+
+  /* =========================================================
+     Categories
+     ========================================================= */
+  .cats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  @media (min-width: 720px){ .cats { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px){ .cats { grid-template-columns: 1fr 1fr 1fr; } }
+  .cat {
+    background: var(--bg);
+    padding: 40px 36px 36px;
+    position: relative;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    transition: background .4s var(--ease);
+  }
+  .cat:hover { background: var(--bg-2); }
+  .cat .num {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: .04em;
+    margin-bottom: 28px;
+  }
+  .cat h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(24px, 2vw, 30px);
+    margin: 0 0 16px;
+    line-height: 1.15;
+    color: var(--ivory);
+    letter-spacing: -.005em;
+    text-wrap: balance;
+  }
+  .cat p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--ivory-dim);
+    max-width: 38ch;
+  }
+  .cat .star {
+    position: absolute;
+    right: 28px; top: 28px;
+    width: 28px;
+    color: var(--gold);
+    opacity: .35;
+    transition: transform .6s var(--ease), opacity .4s var(--ease);
+  }
+  .cat:hover .star { opacity: 1; transform: rotate(22.5deg); }
+  .cat .footer-row {
+    margin-top: auto;
+    padding-top: 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--ivory-mut);
+  }
+  .cat .footer-row .go {
+    color: var(--gold);
+    transition: color .25s var(--ease), letter-spacing .25s var(--ease);
+  }
+  .cat:hover .footer-row .go { color: var(--gold-hi); letter-spacing: .24em; }
+
+  /* =========================================================
+     How to apply
+     ========================================================= */
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    counter-reset: step;
+  }
+  @media (min-width: 780px){ .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px){ .steps { grid-template-columns: repeat(4, 1fr); } }
+  .step {
+    position: relative;
+    padding: 36px 28px 32px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, var(--bg-2), var(--bg));
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .step::before {
+    counter-increment: step;
+    content: "0" counter(step);
+    position: absolute;
+    top: 18px; right: 22px;
+    font-family: var(--serif);
+    font-size: 56px;
+    color: var(--gold);
+    opacity: .14;
+    line-height: 1;
+  }
+  .step .ico {
+    width: 36px; height: 36px;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+  .step h3 {
+    margin: 0 0 10px;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--ivory);
+  }
+  .step p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ivory-dim);
+    line-height: 1.55;
+  }
+
+  .timeline-note {
+    margin-top: 48px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--ivory-mut);
+    font-size: 13px;
+    letter-spacing: .04em;
+    border: 1px solid var(--line);
+    padding: 14px 18px;
+    border-radius: 999px;
+  }
+  .timeline-note b { color: var(--gold-hi); font-weight: 500; }
+
+  /* =========================================================
+     Jury
+     ========================================================= */
+  .jury-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  @media (min-width: 780px){ .jury-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1100px){ .jury-grid { grid-template-columns: repeat(4, 1fr); } }
+  .juror {
+    background: var(--bg);
+    padding: 32px 26px;
+    transition: background .3s var(--ease);
+  }
+  .juror:hover { background: var(--bg-2); }
+  .avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: var(--serif);
+    font-size: 22px;
+    letter-spacing: .04em;
+    color: var(--gold-hi);
+    border: 1px solid var(--line-2);
+    background: radial-gradient(circle at 30% 25%, rgba(201,168,106,.15), rgba(201,168,106,.02) 70%);
+    margin-bottom: 22px;
+  }
+  .juror h3 {
+    margin: 0 0 6px;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 20px;
+    color: var(--ivory);
+  }
+  .juror p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ivory-mut);
+    line-height: 1.5;
+  }
+  .juror .country {
+    margin-top: 18px;
+    font-size: 10px;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* =========================================================
+     Partners
+     ========================================================= */
+  .tiers {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 64px;
+  }
+  .tier { }
+  .tier-head {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 32px;
+    color: var(--ivory-mut);
+  }
+  .tier-head .label {
+    font-size: 11px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .tier-head .line {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  @media (min-width: 700px){ .logo-grid.cols-3 { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 700px){ .logo-grid.cols-4 { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 900px){ .logo-grid.cols-5 { grid-template-columns: repeat(5, 1fr); } }
+  @media (min-width: 900px){ .logo-grid.cols-6 { grid-template-columns: repeat(6, 1fr); } }
+  .logo-cell {
+    background: var(--bg);
+    aspect-ratio: 16/8;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    color: var(--ivory-mut);
+    font-family: var(--serif);
+    font-size: 16px;
+    letter-spacing: .12em;
+    transition: color .25s var(--ease), background .25s var(--ease);
+    text-align: center;
+  }
+  .logo-cell:hover { color: var(--gold-hi); background: var(--bg-2); }
+  .logo-cell.big {
+    aspect-ratio: 16/9;
+    font-size: 20px;
+  }
+
+  .partner-cta {
+    margin-top: 64px;
+    padding: 48px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius);
+    background:
+      radial-gradient(circle at 100% 0%, rgba(201,168,106,.08), transparent 50%),
+      var(--bg-2);
+    display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between;
+  }
+  .partner-cta h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(24px, 2.6vw, 32px);
+    max-width: 28ch;
+  }
+
+  /* =========================================================
+     Apply CTA band
+     ========================================================= */
+  .apply-band {
+    position: relative;
+    padding: clamp(80px, 12vw, 160px) 0;
+    text-align: center;
+    overflow: hidden;
+    isolation: isolate;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .apply-band::before {
+    content:"";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(201,168,106,.15), transparent 60%),
+      linear-gradient(180deg, var(--bg-2), var(--bg));
+  }
+  .apply-band .big-star {
+    position: absolute;
+    width: 600px; height: 600px;
+    opacity: .04;
+    color: var(--gold);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+  }
+  .apply-band h2 {
+    font-size: clamp(40px, 6vw, 84px);
+    margin: 16px auto 24px;
+    max-width: 16ch;
+  }
+  .apply-band p.lead {
+    margin: 0 auto 40px;
+    max-width: 50ch;
+    text-align: center;
+  }
+  .apply-band .ctas {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+  }
+
+  /* =========================================================
+     Contact / Form
+     ========================================================= */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 64px;
+  }
+  @media (min-width: 1000px){ .contact-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); gap: 96px; align-items: start; } }
+
+  .contact-info h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 28px;
+    margin: 0 0 8px;
+  }
+  .contact-info p {
+    color: var(--ivory-dim);
+    margin: 0 0 32px;
+    font-size: 15px;
+    max-width: 38ch;
+  }
+  .contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 28px; }
+  .contact-list dt {
+    font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px;
+  }
+  .contact-list dd { margin: 0; font-family: var(--serif); font-size: 22px; }
+  .contact-list dd a { border-bottom: 1px solid var(--line-2); padding-bottom: 2px; transition: border-color .25s var(--ease); }
+  .contact-list dd a:hover { border-color: var(--gold); color: var(--gold-hi); }
+
+  form.application {
+    background: linear-gradient(180deg, var(--bg-2), var(--bg));
+    border: 1px solid var(--line);
+    padding: 40px;
+    border-radius: var(--radius);
+    position: relative;
+  }
+  @media (max-width: 600px){ form.application { padding: 28px 22px; } }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  @media (min-width: 700px){ .form-grid.two { grid-template-columns: 1fr 1fr; } }
+  .field { display: grid; gap: 8px; }
+  .field label {
+    font-size: 10px; letter-spacing: .26em; text-transform: uppercase;
+    color: var(--ivory-mut);
+  }
+  .field label .req { color: var(--gold); }
+  .field input,
+  .field select,
+  .field textarea {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line-2);
+    color: var(--ivory);
+    font: 400 16px/1.5 var(--sans);
+    padding: 10px 0 12px;
+    transition: border-color .25s var(--ease);
+    border-radius: 0;
+  }
+  .field textarea { resize: vertical; min-height: 120px; }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-bottom-color: var(--gold);
+  }
+  .field select { appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M5 8l5 5 5-5' fill='none' stroke='%23c9a86a' stroke-width='1.4'/></svg>"); background-repeat: no-repeat; background-position: right 0 center; padding-right: 28px; }
+  .field select option { background: var(--bg-2); color: var(--ivory); }
+
+  .file-drop {
+    border: 1px dashed var(--line-2);
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: center;
+    color: var(--ivory-mut);
+    transition: border-color .25s var(--ease), color .25s var(--ease), background .25s var(--ease);
+    cursor: pointer;
+    position: relative;
+  }
+  .file-drop:hover, .file-drop.hot {
+    border-color: var(--gold);
+    color: var(--ivory);
+    background: rgba(201,168,106,.04);
+  }
+  .file-drop input[type=file] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer;
+  }
+  .file-drop .ico { color: var(--gold); width: 24px; height: 24px; margin: 0 auto 10px; }
+  .file-drop b { color: var(--gold-hi); font-weight: 500; }
+  .file-drop em { font-style: normal; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; display: block; margin-top: 6px; color: var(--ivory-mut); }
+  .file-name { color: var(--gold-hi); margin-top: 6px; font-size: 13px; }
+
+  .form-foot {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .form-foot .legal { font-size: 12px; color: var(--ivory-mut); max-width: 38ch; }
+
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 24px 0;
+  }
+  .form-success .ico { width: 56px; height: 56px; color: var(--gold); margin: 0 auto 18px; }
+  .form-success h3 { font-family: var(--serif); font-size: 28px; margin: 0 0 10px; }
+  .form-success p { color: var(--ivory-dim); margin: 0; max-width: 40ch; margin: 0 auto; }
+  form.application.sent .form-grid,
+  form.application.sent .form-foot { display: none; }
+  form.application.sent .form-success { display: block; }
+
+  /* =========================================================
+     Footer
+     ========================================================= */
+  footer.site {
+    border-top: 1px solid var(--line);
+    padding: 80px 0 32px;
+    color: var(--ivory-dim);
+    background: #0a0907;
+  }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  @media (min-width: 800px){ .foot-grid { grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; } }
+  .foot-brand .brand { margin-bottom: 18px; }
+  .foot-brand p {
+    margin: 0;
+    color: var(--ivory-mut);
+    max-width: 38ch;
+    font-size: 14px;
+  }
+  .foot h4 {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 18px;
+  }
+  .foot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 14px; }
+  .foot a:hover { color: var(--gold-hi); }
+  .socials { display: flex; gap: 12px; }
+  .socials a {
+    width: 36px; height: 36px;
+    border: 1px solid var(--line-2);
+    border-radius: 50%;
+    display: grid; place-items: center;
+    transition: border-color .25s var(--ease), color .25s var(--ease);
+  }
+  .socials a:hover { border-color: var(--gold); color: var(--gold); }
+  .socials svg { width: 14px; height: 14px; }
+
+  .foot-bottom {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--ivory-mut);
+    letter-spacing: .02em;
+  }
+  .foot-bottom .credit a {
+    color: var(--ivory-dim);
+    border-bottom: 1px solid var(--line-2);
+    padding-bottom: 1px;
+  }
+  .foot-bottom .credit a:hover { color: var(--gold-hi); border-color: var(--gold); }
+
+  /* =========================================================
+     Focus styles
+     ========================================================= */
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--gold-hi);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible {
+    outline: none;
+  }
+
+  /* skip link */
+  .skip-link {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--gold); color: var(--bg);
+    padding: 10px 14px; z-index: 1000; font-size: 12px;
+    letter-spacing: .14em; text-transform: uppercase;
+  }
+  .skip-link:focus { left: 12px; top: 12px; }
+
+  /* helper */
+  [hidden]{ display: none !important; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Aller au contenu principal</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="site" id="siteHeader">
+  <div class="container nav" role="navigation" aria-label="Primary">
+    <a href="#top" class="brand" aria-label="AEI Awards — Accueil">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M12 1.5l2.6 6.3 6.8.6-5.2 4.4 1.6 6.6L12 16l-5.8 3.4 1.6-6.6L2.6 8.4l6.8-.6L12 1.5z"/>
+      </svg>
+      <span><b>AEI</b> Awards <i>EST. 2026</i></span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#vision" data-i18n="nav.vision">Vision</a></li>
+      <li><a href="#categories" data-i18n="nav.categories">Catégories</a></li>
+      <li><a href="#apply" data-i18n="nav.apply">Candidater</a></li>
+      <li><a href="#jury" data-i18n="nav.jury">Jury</a></li>
+      <li><a href="#partners" data-i18n="nav.partners">Partenaires</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="langFR" aria-pressed="true">FR</button>
+        <button type="button" id="langEN" aria-pressed="false">EN</button>
+      </div>
+      <a href="#apply" class="btn btn-primary btn-sm" data-i18n="nav.cta">Candidater
+        <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <ul>
+      <li><a href="#vision" data-i18n="nav.vision">Vision</a></li>
+      <li><a href="#categories" data-i18n="nav.categories">Catégories</a></li>
+      <li><a href="#apply" data-i18n="nav.apply">Candidater</a></li>
+      <li><a href="#jury" data-i18n="nav.jury">Jury</a></li>
+      <li><a href="#partners" data-i18n="nav.partners">Partenaires</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-grid-bg"></div>
+    </div>
+    <div class="container hero-inner">
+      <div>
+        <span class="edition-tag reveal d1">
+          <span class="dot"></span>
+          <span data-i18n="hero.edition">Édition 2026 · Alger · 18 décembre</span>
+        </span>
+        <h1 class="display reveal d2">
+          <span data-i18n="hero.h1.l1">Honorer ceux qui</span><br/>
+          <span class="it" data-i18n="hero.h1.l2">façonnent</span>
+          <span data-i18n="hero.h1.l3">l'Algérie</span><br/>
+          <span data-i18n="hero.h1.l4">de demain</span><span class="sep"></span>
+        </h1>
+        <p class="lead reveal d3" data-i18n="hero.lead">La distinction nationale qui célèbre l'excellence et l'innovation des entreprises, des talents et des initiatives qui inscrivent l'Algérie sur la scène internationale.</p>
+        <div class="hero-ctas reveal d4">
+          <a href="#apply" class="btn btn-primary">
+            <span data-i18n="hero.cta1">Déposer une candidature</span>
+            <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <a href="#categories" class="btn btn-ghost">
+            <span data-i18n="hero.cta2">Découvrir les catégories</span>
+          </a>
+        </div>
+        <dl class="hero-meta reveal d5">
+          <div><dt data-i18n="hero.meta1.l">Cérémonie</dt><dd data-i18n="hero.meta1.v">18.12.2026</dd></div>
+          <div><dt data-i18n="hero.meta2.l">Lieu</dt><dd data-i18n="hero.meta2.v">Alger, Algérie</dd></div>
+          <div><dt data-i18n="hero.meta3.l">Clôture des dossiers</dt><dd data-i18n="hero.meta3.v">30.09.2026</dd></div>
+        </dl>
+      </div>
+
+      <div class="medallion reveal d3" aria-hidden="true">
+        <div class="rot">
+          <svg viewBox="0 0 400 400">
+            <defs>
+              <path id="circlePath" d="M 200,200 m -160,0 a 160,160 0 1,1 320,0 a 160,160 0 1,1 -320,0"/>
+            </defs>
+            <text fill="#c9a86a" font-family="Manrope" font-size="11" letter-spacing="6">
+              <textPath href="#circlePath">ALGERIA EXCELLENCE &amp; INNOVATION AWARDS  ·  ÉDITION I  ·  ALGER 2026  ·  </textPath>
+            </text>
+          </svg>
+        </div>
+        <div class="ring"></div>
+        <div class="ring r2"></div>
+        <div class="ring r3"></div>
+        <div class="center">
+          <span class="year">MMXXVI</span>
+          <svg class="star" viewBox="0 0 100 100" aria-hidden="true">
+            <!-- 8-point star, zellige-inspired -->
+            <g fill="currentColor">
+              <path d="M50 4 L58 30 L84 22 L70 44 L96 50 L70 56 L84 78 L58 70 L50 96 L42 70 L16 78 L30 56 L4 50 L30 44 L16 22 L42 30 Z" opacity=".95"/>
+              <circle cx="50" cy="50" r="6" fill="#0d0c09"/>
+              <circle cx="50" cy="50" r="2.5" fill="#c9a86a"/>
+            </g>
+          </svg>
+          <span class="label">PRIX · EXCELLENCE · INNOVATION</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="stats reveal" aria-label="Key figures">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="num" data-counter="6">0</div>
+          <div class="lbl" data-i18n="stats.s1">Catégories d'excellence</div>
+        </div>
+        <div class="stat">
+          <div class="num" data-counter="24"><span>0</span></div>
+          <div class="lbl" data-i18n="stats.s2">Membres du jury</div>
+        </div>
+        <div class="stat">
+          <div class="num" data-counter="2400">0<sup data-i18n="stats.s3.sup">+</sup></div>
+          <div class="lbl" data-i18n="stats.s3">Candidatures attendues</div>
+        </div>
+        <div class="stat">
+          <div class="num"><span data-counter="1">0</span><sup data-i18n="stats.s4.sup">re</sup></div>
+          <div class="lbl" data-i18n="stats.s4">Édition · Alger 2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VISION ============ -->
+  <section class="section" id="vision">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow" data-i18n="vision.eyebrow">Notre vision</span>
+          <h2 class="display" data-i18n="vision.h2">Une scène nationale, à la mesure des ambitions algériennes.</h2>
+        </div>
+        <p class="lead" data-i18n="vision.lead">Au-delà d'une distinction, les AEI Awards sont une scène : celle qui réunit les femmes, les hommes et les organisations qui font de l'Algérie une terre d'innovation, de rigueur et de fierté.</p>
+      </div>
+
+      <div class="vision-grid">
+        <div class="vision-pillars reveal">
+          <div class="pillar">
+            <div class="idx">i.</div>
+            <div>
+              <h3 data-i18n="vision.p1.h">Reconnaître l'excellence</h3>
+              <p data-i18n="vision.p1.b">Mettre en lumière les parcours, les œuvres et les organisations qui placent la qualité, la rigueur et l'éthique au cœur de leur action.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="idx">ii.</div>
+            <div>
+              <h3 data-i18n="vision.p2.h">Inspirer une génération</h3>
+              <p data-i18n="vision.p2.b">Offrir aux nouvelles générations d'entrepreneurs, de scientifiques et de créateurs des modèles concrets, ancrés dans la réalité du pays.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="idx">iii.</div>
+            <div>
+              <h3 data-i18n="vision.p3.h">Connecter l'écosystème</h3>
+              <p data-i18n="vision.p3.b">Réunir entreprises, institutions, médias et talents autour d'une même ambition : faire rayonner l'innovation algérienne sur la scène internationale.</p>
+            </div>
+          </div>
+        </div>
+
+        <blockquote class="pull reveal">
+          <p data-i18n="vision.quote">« Récompenser le mérite, c'est tracer un chemin. Donner à voir l'excellence d'aujourd'hui, c'est armer celle de demain. »</p>
+          <cite data-i18n="vision.quote.cite">Comité d'orientation · AEI Awards</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CATEGORIES ============ -->
+  <section class="section" id="categories" style="padding-top: 0;">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow" data-i18n="cat.eyebrow">Les distinctions</span>
+          <h2 class="display" data-i18n="cat.h2">Six catégories. Une exigence commune.</h2>
+        </div>
+        <p class="lead" data-i18n="cat.lead">Chaque catégorie est évaluée par un jury indépendant selon une grille en quatre critères : impact, originalité, exécution et rayonnement.</p>
+      </div>
+
+      <div class="cats reveal">
+        <article class="cat">
+          <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 4 L58 30 L84 22 L70 44 L96 50 L70 56 L84 78 L58 70 L50 96 L42 70 L16 78 L30 56 L4 50 L30 44 L16 22 L42 30 Z"/></svg>
+          <div class="num">N° 01</div>
+          <h3 data-i18n="cat.c1.t">Innovation Technologique</h3>
+          <p data-i18n="cat.c1.b">Une avancée technique, un produit ou une plateforme qui repousse les frontières du possible en Algérie et au-delà.</p>
+          <div class="footer-row"><span data-i18n="cat.c1.tag">Tech · R&amp;D</span><span class="go" data-i18n="cat.read">Lire →</span></div>
+        </article>
+        <article class="cat">
+          <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 4 L58 30 L84 22 L70 44 L96 50 L70 56 L84 78 L58 70 L50 96 L42 70 L16 78 L30 56 L4 50 L30 44 L16 22 L42 30 Z"/></svg>
+          <div class="num">N° 02</div>
+          <h3 data-i18n="cat.c2.t">Excellence Entrepreneuriale</h3>
+          <p data-i18n="cat.c2.b">Une entreprise dont la stratégie, la croissance et la rigueur d'exécution incarnent un nouveau standard pour le tissu économique national.</p>
+          <div class="footer-row"><span data-i18n="cat.c2.tag">Économie · Croissance</span><span class="go" data-i18n="cat.read">Lire →</span></div>
+        </article>
+        <article class="cat">
+          <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 4 L58 30 L84 22 L70 44 L96 50 L70 56 L84 78 L58 70 L50 96 L42 70 L16 78 L30 56 L4 50 L30 44 L16 22 L42 30 Z"/></svg>
+          <div class="num">N° 03</div>
+          <h3 data-i18n="cat.c3.t">Impact Social &amp; Durabilité</h3>
+          <p data-i18n="cat.c3.b">Une initiative dont la portée sociale, environnementale ou territoriale apporte une réponse durable à un défi du pays.</p>
+          <div class="footer-row"><span data-i18n="cat.c3.tag">RSE · ESG · Territoires</span><span class="go" data-i18n="cat.read">Lire →</span></div>
+        </article>
+        <article class="cat">
+          <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 4 L58 30 L84 22 L70 44 L96 50 L70 56 L84 78 L58 70 L50 96 L42 70 L16 78 L30 56 L4 50 L30 44 L16 22 L42 30 Z"/></svg>
+          <div class="num">N° 04</div>
+          <h3 data-i18n="cat.c4.t">Transformation Numérique</h3>
+          <p data-i18n="cat.c4.b">Une organisation publique ou privée qui a su repenser son modèle, ses opérations ou ses services par le numérique avec un impact mesurable.</p>
+          <div class="footer-row"><span data-i18n="cat.c4.tag">Digital · Stratégie</span><span class="go" data-i18n="cat.read">Lire →</span></div>
+        </article>
+        <article class="cat">
+          <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 4 L58 30 L84 22 L70 44 L96 50 L70 56 L84 78 L58 70 L50 96 L42 70 L16 78 L30 56 L4 50 L30 44 L16 22 L42 30 Z"/></svg>
+          <div class="num">N° 05</div>
+          <h3 data-i18n="cat.c5.t">Jeune Talent de l'Année</h3>
+          <p data-i18n="cat.c5.b">Une personnalité de moins de 35 ans dont la trajectoire incarne le potentiel d'une nouvelle Algérie créative, scientifique ou entrepreneuriale.</p>
+          <div class="footer-row"><span data-i18n="cat.c5.tag">Talent · Relève</span><span class="go" data-i18n="cat.read">Lire →</span></div>
+        </article>
+        <article class="cat">
+          <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 4 L58 30 L84 22 L70 44 L96 50 L70 56 L84 78 L58 70 L50 96 L42 70 L16 78 L30 56 L4 50 L30 44 L16 22 L42 30 Z"/></svg>
+          <div class="num">N° 06</div>
+          <h3 data-i18n="cat.c6.t">Rayonnement International</h3>
+          <p data-i18n="cat.c6.b">Une marque, une institution ou une figure qui porte le savoir-faire et la culture algériens à l'international avec excellence.</p>
+          <div class="footer-row"><span data-i18n="cat.c6.tag">Export · Diplomatie</span><span class="go" data-i18n="cat.read">Lire →</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW TO APPLY ============ -->
+  <section class="section" id="apply" style="padding-top: 0;">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow" data-i18n="how.eyebrow">Le parcours de candidature</span>
+          <h2 class="display" data-i18n="how.h2">Quatre étapes, une exigence : la clarté.</h2>
+        </div>
+        <p class="lead" data-i18n="how.lead">Le processus est entièrement gratuit et confidentiel. Chaque dossier est étudié par deux examinateurs avant audition du jury.</p>
+      </div>
+
+      <div class="steps reveal">
+        <div class="step">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <h3 data-i18n="how.s1.t">S'inscrire</h3>
+          <p data-i18n="how.s1.b">Créer un compte sécurisé, sélectionner la catégorie et désigner un référent du dossier.</p>
+        </div>
+        <div class="step">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 2v6h6M6 2h8l6 6v14H6z"/></svg>
+          <h3 data-i18n="how.s2.t">Déposer le dossier</h3>
+          <p data-i18n="how.s2.b">Téléverser le dossier de candidature (note d'intention, preuves d'impact, références) avant le 30 septembre 2026.</p>
+        </div>
+        <div class="step">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+          <h3 data-i18n="how.s3.t">Évaluation du jury</h3>
+          <p data-i18n="how.s3.b">Une double lecture indépendante, puis une audition pour les finalistes devant le jury international.</p>
+        </div>
+        <div class="step">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 2h12l-3 8h-6z"/><path d="M9 10v4M15 10v4M7 22h10M10 22v-4h4v4"/></svg>
+          <h3 data-i18n="how.s4.t">Cérémonie</h3>
+          <p data-i18n="how.s4.b">Soirée de remise des prix à Alger, en présence d'institutions, de la presse et des partenaires officiels.</p>
+        </div>
+      </div>
+
+      <div class="timeline-note reveal" role="note">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="color: var(--gold);"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg>
+        <span><b data-i18n="how.note.b">Clôture des candidatures&nbsp;</b><span data-i18n="how.note.t">— 30 septembre 2026 · 23h59 (UTC+1)</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JURY ============ -->
+  <section class="section" id="jury" style="padding-top: 0;">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow" data-i18n="jury.eyebrow">Le jury</span>
+          <h2 class="display" data-i18n="jury.h2">Un comité d'exigence, à l'image des prix.</h2>
+        </div>
+        <p class="lead" data-i18n="jury.lead">Vingt-quatre personnalités, issues de l'entreprise, de la recherche, de la culture et des institutions, garantissent la rigueur, l'indépendance et la diversité de la sélection.</p>
+      </div>
+
+      <div class="jury-grid reveal">
+        <article class="juror"><div class="avatar">AB</div><h3>Amel Belkacem</h3><p data-i18n="jury.j1.r">Directrice Générale · Pôle industriel national</p><div class="country">Alger</div></article>
+        <article class="juror"><div class="avatar">YH</div><h3>Yacine Hamadi</h3><p data-i18n="jury.j2.r">Fondateur · Plateforme deeptech</p><div class="country">Oran</div></article>
+        <article class="juror"><div class="avatar">SK</div><h3>Sarah Khelifi</h3><p data-i18n="jury.j3.r">Professeure · École polytechnique d'Alger</p><div class="country">Alger</div></article>
+        <article class="juror"><div class="avatar">RM</div><h3>Riad Mansouri</h3><p data-i18n="jury.j4.r">Investisseur · Fonds Maghreb Growth</p><div class="country">Paris</div></article>
+        <article class="juror"><div class="avatar">LZ</div><h3>Lila Zenati</h3><p data-i18n="jury.j5.r">Architecte · Atelier patrimoine &amp; cité</p><div class="country">Constantine</div></article>
+        <article class="juror"><div class="avatar">MO</div><h3>Mehdi Ouali</h3><p data-i18n="jury.j6.r">Directeur Innovation · Groupe énergétique</p><div class="country">Alger</div></article>
+        <article class="juror"><div class="avatar">NH</div><h3>Nadia Haddad</h3><p data-i18n="jury.j7.r">Économiste · Conseil supérieur de la finance</p><div class="country">Alger</div></article>
+        <article class="juror"><div class="avatar">KA</div><h3>Kamel Aït-Mokhtar</h3><p data-i18n="jury.j8.r">Rédacteur en chef · Hebdomadaire économique</p><div class="country">Alger</div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PARTNERS ============ -->
+  <section class="section" id="partners" style="padding-top: 0;">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow" data-i18n="partners.eyebrow">Partenaires &amp; sponsors</span>
+          <h2 class="display" data-i18n="partners.h2">Aux côtés des institutions qui font l'Algérie.</h2>
+        </div>
+        <p class="lead" data-i18n="partners.lead">Les AEI Awards rassemblent partenaires officiels, médias et sponsors autour d'une ambition commune : donner à l'excellence algérienne la scène qu'elle mérite.</p>
+      </div>
+
+      <div class="tiers reveal">
+        <div class="tier">
+          <div class="tier-head"><span class="label" data-i18n="partners.t1">Partenaire officiel</span><span class="line"></span></div>
+          <div class="logo-grid cols-3">
+            <div class="logo-cell big">EVENCIA</div>
+            <div class="logo-cell big">MINISTÈRE · ECONOMIE</div>
+            <div class="logo-cell big">CCI · ALGÉRIE</div>
+          </div>
+        </div>
+
+        <div class="tier">
+          <div class="tier-head"><span class="label" data-i18n="partners.t2">Partenaires médias</span><span class="line"></span></div>
+          <div class="logo-grid cols-5">
+            <div class="logo-cell">EL WATAN</div>
+            <div class="logo-cell">LIBERTÉ&nbsp;ÉCO</div>
+            <div class="logo-cell">CANAL ALGÉRIE</div>
+            <div class="logo-cell">RADIO ALGER</div>
+            <div class="logo-cell">DZ&nbsp;BUSINESS</div>
+          </div>
+        </div>
+
+        <div class="tier">
+          <div class="tier-head"><span class="label" data-i18n="partners.t3">Sponsors</span><span class="line"></span></div>
+          <div class="logo-grid cols-6">
+            <div class="logo-cell">SONATRACH</div>
+            <div class="logo-cell">CONDOR</div>
+            <div class="logo-cell">DJEZZY</div>
+            <div class="logo-cell">CEVITAL</div>
+            <div class="logo-cell">BIOPHARM</div>
+            <div class="logo-cell">BNA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="partner-cta reveal">
+        <h3 data-i18n="partners.cta.h">Devenez partenaire de la 1ʳᵉ édition.</h3>
+        <a href="#contact" class="btn btn-primary">
+          <span data-i18n="partners.cta.b">Demander le dossier partenaire</span>
+          <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ APPLY CTA BAND ============ -->
+  <section class="apply-band reveal">
+    <svg class="big-star" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 4 L58 30 L84 22 L70 44 L96 50 L70 56 L84 78 L58 70 L50 96 L42 70 L16 78 L30 56 L4 50 L30 44 L16 22 L42 30 Z"/></svg>
+    <div class="container">
+      <span class="eyebrow" style="justify-content:center;" data-i18n="band.eyebrow">Édition 2026</span>
+      <h2 class="display" data-i18n="band.h2">Votre nom, gravé dans la première édition.</h2>
+      <p class="lead" data-i18n="band.lead">Les candidatures sont ouvertes jusqu'au 30 septembre 2026. Inscrivez-vous, ou recommandez une organisation qui le mérite.</p>
+      <div class="ctas">
+        <a href="#contact" class="btn btn-primary">
+          <span data-i18n="band.cta1">Candidater maintenant</span>
+          <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <a href="#contact" class="btn btn-ghost"><span data-i18n="band.cta2">Recommander un lauréat</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow" data-i18n="contact.eyebrow">Contact &amp; candidature</span>
+          <h2 class="display" data-i18n="contact.h2">Parlons de votre dossier.</h2>
+        </div>
+        <p class="lead" data-i18n="contact.lead">Une question sur le règlement, un partenariat, un dossier à déposer ? Notre équipe revient vers vous sous 48 heures ouvrées.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h3 data-i18n="contact.info.h">Secrétariat des Awards</h3>
+          <p data-i18n="contact.info.b">Toute correspondance officielle doit être adressée au secrétariat des AEI Awards, opéré par l'agence Evencia.</p>
+          <dl class="contact-list">
+            <div><dt data-i18n="contact.l.email">Email</dt><dd><a href="mailto:comm@evencia.dz">comm@evencia.dz</a></dd></div>
+            <div><dt data-i18n="contact.l.phone">Téléphone</dt><dd>+213 (0) 23 00 00 00</dd></div>
+            <div><dt data-i18n="contact.l.addr">Adresse</dt><dd data-i18n="contact.l.addr.v">14, rue des Frères Bouadou<br/>Bir Mourad Raïs, 16000 Alger</dd></div>
+            <div><dt data-i18n="contact.l.hours">Horaires</dt><dd data-i18n="contact.l.hours.v">Dim — Jeu · 9h00 — 17h30</dd></div>
+          </dl>
+        </div>
+
+        <form class="application reveal" id="applyForm" novalidate>
+          <div class="form-grid two">
+            <div class="field">
+              <label for="f-name"><span data-i18n="form.name">Nom complet</span> <span class="req">*</span></label>
+              <input id="f-name" name="name" type="text" required autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="f-email"><span data-i18n="form.email">Email</span> <span class="req">*</span></label>
+              <input id="f-email" name="email" type="email" required autocomplete="email" />
+            </div>
+          </div>
+          <div class="form-grid two" style="margin-top: 22px;">
+            <div class="field">
+              <label for="f-org"><span data-i18n="form.org">Organisation</span></label>
+              <input id="f-org" name="organization" type="text" autocomplete="organization" />
+            </div>
+            <div class="field">
+              <label for="f-cat"><span data-i18n="form.cat">Catégorie</span> <span class="req">*</span></label>
+              <select id="f-cat" name="category" required>
+                <option value="" data-i18n="form.cat.opt0">— Sélectionner une catégorie —</option>
+                <option data-i18n="form.cat.opt1">Innovation Technologique</option>
+                <option data-i18n="form.cat.opt2">Excellence Entrepreneuriale</option>
+                <option data-i18n="form.cat.opt3">Impact Social &amp; Durabilité</option>
+                <option data-i18n="form.cat.opt4">Transformation Numérique</option>
+                <option data-i18n="form.cat.opt5">Jeune Talent de l'Année</option>
+                <option data-i18n="form.cat.opt6">Rayonnement International</option>
+                <option data-i18n="form.cat.opt7">Partenariat / Sponsoring</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid" style="margin-top: 22px;">
+            <div class="field">
+              <label for="f-msg"><span data-i18n="form.msg">Message</span></label>
+              <textarea id="f-msg" name="message" rows="4" placeholder="" data-i18n-attr="placeholder" data-i18n-placeholder="form.msg.ph"></textarea>
+            </div>
+            <div class="field">
+              <label><span data-i18n="form.file">Dossier de candidature</span></label>
+              <label class="file-drop" id="fileDrop" tabindex="0">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v12M7 8l5-5 5 5M5 21h14"/></svg>
+                <span><b data-i18n="form.file.b">Déposer un fichier</b> <span data-i18n="form.file.t">ou cliquer pour parcourir</span></span>
+                <em data-i18n="form.file.e">PDF, DOCX · 25 Mo maximum</em>
+                <input id="f-file" name="dossier" type="file" accept=".pdf,.doc,.docx,.zip" />
+                <div class="file-name" id="fileName"></div>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-foot">
+            <p class="legal" data-i18n="form.legal">En soumettant ce formulaire, vous acceptez que vos données soient utilisées dans le cadre du traitement de votre candidature.</p>
+            <button type="submit" class="btn btn-primary">
+              <span data-i18n="form.submit">Envoyer ma candidature</span>
+              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </button>
+          </div>
+
+          <div class="form-success" role="status" aria-live="polite">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+            <h3 data-i18n="form.ok.h">Votre candidature a bien été reçue.</h3>
+            <p data-i18n="form.ok.b">Le secrétariat des AEI Awards vous confirmera la bonne réception de votre dossier sous 48 heures ouvrées.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot foot-brand">
+        <a href="#top" class="brand">
+          <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12 1.5l2.6 6.3 6.8.6-5.2 4.4 1.6 6.6L12 16l-5.8 3.4 1.6-6.6L2.6 8.4l6.8-.6L12 1.5z"/>
+          </svg>
+          <span><b>AEI</b> Awards</span>
+        </a>
+        <p data-i18n="foot.about">La distinction nationale qui célèbre l'excellence et l'innovation des entreprises, talents et initiatives algériens. Édition inaugurale, Alger, 2026.</p>
+      </div>
+      <div class="foot">
+        <h4 data-i18n="foot.h1">Navigation</h4>
+        <ul>
+          <li><a href="#vision" data-i18n="nav.vision">Vision</a></li>
+          <li><a href="#categories" data-i18n="nav.categories">Catégories</a></li>
+          <li><a href="#apply" data-i18n="nav.apply">Candidater</a></li>
+          <li><a href="#jury" data-i18n="nav.jury">Jury</a></li>
+          <li><a href="#partners" data-i18n="nav.partners">Partenaires</a></li>
+        </ul>
+      </div>
+      <div class="foot">
+        <h4 data-i18n="foot.h2">Pratique</h4>
+        <ul>
+          <li><a href="#" data-i18n="foot.l.reg">Règlement</a></li>
+          <li><a href="#" data-i18n="foot.l.faq">FAQ</a></li>
+          <li><a href="#" data-i18n="foot.l.press">Espace presse</a></li>
+          <li><a href="#" data-i18n="foot.l.mentions">Mentions légales</a></li>
+          <li><a href="#" data-i18n="foot.l.privacy">Confidentialité</a></li>
+        </ul>
+      </div>
+      <div class="foot">
+        <h4 data-i18n="foot.h3">Suivre</h4>
+        <div class="socials" aria-label="Social links">
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v8M8 7v.01M12 18v-5a2 2 0 014 0v5M12 12v6"/></svg>
+          </a>
+          <a href="#" aria-label="X">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l16 16M20 4L4 20"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <div data-i18n="foot.copy">© 2026 AEI Awards — Algeria Excellence &amp; Innovation Awards. Tous droits réservés.</div>
+      <div class="credit"><span data-i18n="foot.designed">Designed &amp; developed by </span><a href="#">Avalon Labs</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   i18n
+   ========================================================= */
+const i18n = {
+  fr: {
+    "meta.title": "AEI Awards — Prix de l'Excellence et de l'Innovation en Algérie",
+    "meta.desc": "AEI Awards — la distinction nationale qui célèbre l'excellence et l'innovation des entreprises, talents et initiatives algériens. Édition 2026, Alger.",
+    "a11y.skip": "Aller au contenu principal",
+
+    "nav.vision": "Vision",
+    "nav.categories": "Catégories",
+    "nav.apply": "Candidater",
+    "nav.jury": "Jury",
+    "nav.partners": "Partenaires",
+    "nav.contact": "Contact",
+    "nav.cta": "Candidater",
+
+    "hero.edition": "Édition 2026 · Alger · 18 décembre",
+    "hero.h1.l1": "Honorer ceux qui",
+    "hero.h1.l2": "façonnent",
+    "hero.h1.l3": "l'Algérie",
+    "hero.h1.l4": "de demain",
+    "hero.lead": "La distinction nationale qui célèbre l'excellence et l'innovation des entreprises, des talents et des initiatives qui inscrivent l'Algérie sur la scène internationale.",
+    "hero.cta1": "Déposer une candidature",
+    "hero.cta2": "Découvrir les catégories",
+    "hero.meta1.l": "Cérémonie",
+    "hero.meta1.v": "18.12.2026",
+    "hero.meta2.l": "Lieu",
+    "hero.meta2.v": "Alger, Algérie",
+    "hero.meta3.l": "Clôture des dossiers",
+    "hero.meta3.v": "30.09.2026",
+
+    "stats.s1": "Catégories d'excellence",
+    "stats.s2": "Membres du jury",
+    "stats.s3": "Candidatures attendues",
+    "stats.s3.sup": "+",
+    "stats.s4": "Édition · Alger 2026",
+    "stats.s4.sup": "re",
+
+    "vision.eyebrow": "Notre vision",
+    "vision.h2": "Une scène nationale, à la mesure des ambitions algériennes.",
+    "vision.lead": "Au-delà d'une distinction, les AEI Awards sont une scène : celle qui réunit les femmes, les hommes et les organisations qui font de l'Algérie une terre d'innovation, de rigueur et de fierté.",
+    "vision.p1.h": "Reconnaître l'excellence",
+    "vision.p1.b": "Mettre en lumière les parcours, les œuvres et les organisations qui placent la qualité, la rigueur et l'éthique au cœur de leur action.",
+    "vision.p2.h": "Inspirer une génération",
+    "vision.p2.b": "Offrir aux nouvelles générations d'entrepreneurs, de scientifiques et de créateurs des modèles concrets, ancrés dans la réalité du pays.",
+    "vision.p3.h": "Connecter l'écosystème",
+    "vision.p3.b": "Réunir entreprises, institutions, médias et talents autour d'une même ambition : faire rayonner l'innovation algérienne sur la scène internationale.",
+    "vision.quote": "« Récompenser le mérite, c'est tracer un chemin. Donner à voir l'excellence d'aujourd'hui, c'est armer celle de demain. »",
+    "vision.quote.cite": "Comité d'orientation · AEI Awards",
+
+    "cat.eyebrow": "Les distinctions",
+    "cat.h2": "Six catégories. Une exigence commune.",
+    "cat.lead": "Chaque catégorie est évaluée par un jury indépendant selon une grille en quatre critères : impact, originalité, exécution et rayonnement.",
+    "cat.read": "Lire →",
+    "cat.c1.t": "Innovation Technologique",
+    "cat.c1.b": "Une avancée technique, un produit ou une plateforme qui repousse les frontières du possible en Algérie et au-delà.",
+    "cat.c1.tag": "Tech · R&D",
+    "cat.c2.t": "Excellence Entrepreneuriale",
+    "cat.c2.b": "Une entreprise dont la stratégie, la croissance et la rigueur d'exécution incarnent un nouveau standard pour le tissu économique national.",
+    "cat.c2.tag": "Économie · Croissance",
+    "cat.c3.t": "Impact Social & Durabilité",
+    "cat.c3.b": "Une initiative dont la portée sociale, environnementale ou territoriale apporte une réponse durable à un défi du pays.",
+    "cat.c3.tag": "RSE · ESG · Territoires",
+    "cat.c4.t": "Transformation Numérique",
+    "cat.c4.b": "Une organisation publique ou privée qui a su repenser son modèle, ses opérations ou ses services par le numérique avec un impact mesurable.",
+    "cat.c4.tag": "Digital · Stratégie",
+    "cat.c5.t": "Jeune Talent de l'Année",
+    "cat.c5.b": "Une personnalité de moins de 35 ans dont la trajectoire incarne le potentiel d'une nouvelle Algérie créative, scientifique ou entrepreneuriale.",
+    "cat.c5.tag": "Talent · Relève",
+    "cat.c6.t": "Rayonnement International",
+    "cat.c6.b": "Une marque, une institution ou une figure qui porte le savoir-faire et la culture algériens à l'international avec excellence.",
+    "cat.c6.tag": "Export · Diplomatie",
+
+    "how.eyebrow": "Le parcours de candidature",
+    "how.h2": "Quatre étapes, une exigence : la clarté.",
+    "how.lead": "Le processus est entièrement gratuit et confidentiel. Chaque dossier est étudié par deux examinateurs avant audition du jury.",
+    "how.s1.t": "S'inscrire",
+    "how.s1.b": "Créer un compte sécurisé, sélectionner la catégorie et désigner un référent du dossier.",
+    "how.s2.t": "Déposer le dossier",
+    "how.s2.b": "Téléverser le dossier de candidature (note d'intention, preuves d'impact, références) avant le 30 septembre 2026.",
+    "how.s3.t": "Évaluation du jury",
+    "how.s3.b": "Une double lecture indépendante, puis une audition pour les finalistes devant le jury international.",
+    "how.s4.t": "Cérémonie",
+    "how.s4.b": "Soirée de remise des prix à Alger, en présence d'institutions, de la presse et des partenaires officiels.",
+    "how.note.b": "Clôture des candidatures ",
+    "how.note.t": "— 30 septembre 2026 · 23h59 (UTC+1)",
+
+    "jury.eyebrow": "Le jury",
+    "jury.h2": "Un comité d'exigence, à l'image des prix.",
+    "jury.lead": "Vingt-quatre personnalités, issues de l'entreprise, de la recherche, de la culture et des institutions, garantissent la rigueur, l'indépendance et la diversité de la sélection.",
+    "jury.j1.r": "Directrice Générale · Pôle industriel national",
+    "jury.j2.r": "Fondateur · Plateforme deeptech",
+    "jury.j3.r": "Professeure · École polytechnique d'Alger",
+    "jury.j4.r": "Investisseur · Fonds Maghreb Growth",
+    "jury.j5.r": "Architecte · Atelier patrimoine & cité",
+    "jury.j6.r": "Directeur Innovation · Groupe énergétique",
+    "jury.j7.r": "Économiste · Conseil supérieur de la finance",
+    "jury.j8.r": "Rédacteur en chef · Hebdomadaire économique",
+
+    "partners.eyebrow": "Partenaires & sponsors",
+    "partners.h2": "Aux côtés des institutions qui font l'Algérie.",
+    "partners.lead": "Les AEI Awards rassemblent partenaires officiels, médias et sponsors autour d'une ambition commune : donner à l'excellence algérienne la scène qu'elle mérite.",
+    "partners.t1": "Partenaire officiel",
+    "partners.t2": "Partenaires médias",
+    "partners.t3": "Sponsors",
+    "partners.cta.h": "Devenez partenaire de la 1ʳᵉ édition.",
+    "partners.cta.b": "Demander le dossier partenaire",
+
+    "band.eyebrow": "Édition 2026",
+    "band.h2": "Votre nom, gravé dans la première édition.",
+    "band.lead": "Les candidatures sont ouvertes jusqu'au 30 septembre 2026. Inscrivez-vous, ou recommandez une organisation qui le mérite.",
+    "band.cta1": "Candidater maintenant",
+    "band.cta2": "Recommander un lauréat",
+
+    "contact.eyebrow": "Contact & candidature",
+    "contact.h2": "Parlons de votre dossier.",
+    "contact.lead": "Une question sur le règlement, un partenariat, un dossier à déposer ? Notre équipe revient vers vous sous 48 heures ouvrées.",
+    "contact.info.h": "Secrétariat des Awards",
+    "contact.info.b": "Toute correspondance officielle doit être adressée au secrétariat des AEI Awards, opéré par l'agence Evencia.",
+    "contact.l.email": "Email",
+    "contact.l.phone": "Téléphone",
+    "contact.l.addr": "Adresse",
+    "contact.l.addr.v": "14, rue des Frères Bouadou<br/>Bir Mourad Raïs, 16000 Alger",
+    "contact.l.hours": "Horaires",
+    "contact.l.hours.v": "Dim — Jeu · 9h00 — 17h30",
+
+    "form.name": "Nom complet",
+    "form.email": "Email",
+    "form.org": "Organisation",
+    "form.cat": "Catégorie",
+    "form.cat.opt0": "— Sélectionner une catégorie —",
+    "form.cat.opt1": "Innovation Technologique",
+    "form.cat.opt2": "Excellence Entrepreneuriale",
+    "form.cat.opt3": "Impact Social & Durabilité",
+    "form.cat.opt4": "Transformation Numérique",
+    "form.cat.opt5": "Jeune Talent de l'Année",
+    "form.cat.opt6": "Rayonnement International",
+    "form.cat.opt7": "Partenariat / Sponsoring",
+    "form.msg": "Message",
+    "form.msg.ph": "Présentez en quelques lignes votre candidature ou votre demande.",
+    "form.file": "Dossier de candidature",
+    "form.file.b": "Déposer un fichier",
+    "form.file.t": "ou cliquer pour parcourir",
+    "form.file.e": "PDF, DOCX · 25 Mo maximum",
+    "form.legal": "En soumettant ce formulaire, vous acceptez que vos données soient utilisées dans le cadre du traitement de votre candidature.",
+    "form.submit": "Envoyer ma candidature",
+    "form.ok.h": "Votre candidature a bien été reçue.",
+    "form.ok.b": "Le secrétariat des AEI Awards vous confirmera la bonne réception de votre dossier sous 48 heures ouvrées.",
+
+    "foot.about": "La distinction nationale qui célèbre l'excellence et l'innovation des entreprises, talents et initiatives algériens. Édition inaugurale, Alger, 2026.",
+    "foot.h1": "Navigation",
+    "foot.h2": "Pratique",
+    "foot.h3": "Suivre",
+    "foot.l.reg": "Règlement",
+    "foot.l.faq": "FAQ",
+    "foot.l.press": "Espace presse",
+    "foot.l.mentions": "Mentions légales",
+    "foot.l.privacy": "Confidentialité",
+    "foot.copy": "© 2026 AEI Awards — Algeria Excellence & Innovation Awards. Tous droits réservés.",
+    "foot.designed": "Designed & developed by "
+  },
+  en: {
+    "meta.title": "AEI Awards — Algeria Excellence & Innovation Awards",
+    "meta.desc": "AEI Awards — the national distinction celebrating excellence and innovation across Algerian companies, talents and initiatives. 2026 Edition, Algiers.",
+    "a11y.skip": "Skip to main content",
+
+    "nav.vision": "Vision",
+    "nav.categories": "Categories",
+    "nav.apply": "Apply",
+    "nav.jury": "Jury",
+    "nav.partners": "Partners",
+    "nav.contact": "Contact",
+    "nav.cta": "Apply",
+
+    "hero.edition": "2026 Edition · Algiers · December 18",
+    "hero.h1.l1": "Honoring those",
+    "hero.h1.l2": "shaping",
+    "hero.h1.l3": "Algeria's",
+    "hero.h1.l4": "tomorrow",
+    "hero.lead": "The national distinction that celebrates the excellence and innovation of the companies, talents and initiatives writing Algeria onto the international stage.",
+    "hero.cta1": "Submit an application",
+    "hero.cta2": "Explore the categories",
+    "hero.meta1.l": "Ceremony",
+    "hero.meta1.v": "12.18.2026",
+    "hero.meta2.l": "Location",
+    "hero.meta2.v": "Algiers, Algeria",
+    "hero.meta3.l": "Application deadline",
+    "hero.meta3.v": "09.30.2026",
+
+    "stats.s1": "Categories of excellence",
+    "stats.s2": "Jury members",
+    "stats.s3": "Expected applications",
+    "stats.s3.sup": "+",
+    "stats.s4": "Edition · Algiers 2026",
+    "stats.s4.sup": "st",
+
+    "vision.eyebrow": "Our vision",
+    "vision.h2": "A national stage, equal to Algerian ambitions.",
+    "vision.lead": "More than a distinction, the AEI Awards are a stage — gathering the women, men and organisations that make Algeria a land of innovation, rigour and pride.",
+    "vision.p1.h": "Recognize excellence",
+    "vision.p1.b": "Bring to light the journeys, the work and the organisations that place quality, rigour and ethics at the heart of what they do.",
+    "vision.p2.h": "Inspire a generation",
+    "vision.p2.b": "Offer the next generation of entrepreneurs, scientists and creators tangible role models, rooted in the reality of the country.",
+    "vision.p3.h": "Connect the ecosystem",
+    "vision.p3.b": "Bring companies, institutions, media and talents together around a single ambition: to project Algerian innovation onto the international stage.",
+    "vision.quote": "“To reward merit is to trace a path. To make the excellence of today visible is to arm the excellence of tomorrow.”",
+    "vision.quote.cite": "Advisory committee · AEI Awards",
+
+    "cat.eyebrow": "The distinctions",
+    "cat.h2": "Six categories. One shared standard.",
+    "cat.lead": "Each category is judged by an independent panel against a four-criterion grid: impact, originality, execution and reach.",
+    "cat.read": "Read →",
+    "cat.c1.t": "Technological Innovation",
+    "cat.c1.b": "A technical breakthrough, product or platform that pushes the boundaries of what is possible in Algeria and beyond.",
+    "cat.c1.tag": "Tech · R&D",
+    "cat.c2.t": "Entrepreneurial Excellence",
+    "cat.c2.b": "A company whose strategy, growth and operational discipline set a new standard for the country's economic fabric.",
+    "cat.c2.tag": "Economy · Growth",
+    "cat.c3.t": "Social Impact & Sustainability",
+    "cat.c3.b": "An initiative whose social, environmental or territorial reach delivers a lasting answer to a national challenge.",
+    "cat.c3.tag": "CSR · ESG · Territories",
+    "cat.c4.t": "Digital Transformation",
+    "cat.c4.b": "A public or private organisation that has reinvented its model, operations or services through digital — with measurable impact.",
+    "cat.c4.tag": "Digital · Strategy",
+    "cat.c5.t": "Young Talent of the Year",
+    "cat.c5.b": "A personality under 35 whose trajectory embodies the potential of a new creative, scientific or entrepreneurial Algeria.",
+    "cat.c5.tag": "Talent · Next Gen",
+    "cat.c6.t": "International Outreach",
+    "cat.c6.b": "A brand, institution or figure carrying Algerian craft and culture onto the international stage with excellence.",
+    "cat.c6.tag": "Export · Diplomacy",
+
+    "how.eyebrow": "The application journey",
+    "how.h2": "Four steps, one requirement: clarity.",
+    "how.lead": "The process is entirely free and confidential. Every file is reviewed by two evaluators before the jury hearing.",
+    "how.s1.t": "Register",
+    "how.s1.b": "Create a secure account, choose the category and nominate a primary contact for the file.",
+    "how.s2.t": "Submit the file",
+    "how.s2.b": "Upload your application (statement of intent, proof of impact, references) before September 30, 2026.",
+    "how.s3.t": "Jury evaluation",
+    "how.s3.b": "A double independent review, then a hearing for finalists before the international jury.",
+    "how.s4.t": "Awards ceremony",
+    "how.s4.b": "Gala evening in Algiers, in the presence of institutions, press and official partners.",
+    "how.note.b": "Application deadline ",
+    "how.note.t": "— September 30, 2026 · 23:59 (UTC+1)",
+
+    "jury.eyebrow": "The jury",
+    "jury.h2": "A committee of standards, in the image of the prize.",
+    "jury.lead": "Twenty-four personalities from business, research, culture and public institutions guarantee the rigour, independence and diversity of the selection.",
+    "jury.j1.r": "Chief Executive · National industrial group",
+    "jury.j2.r": "Founder · Deeptech platform",
+    "jury.j3.r": "Professor · École Polytechnique of Algiers",
+    "jury.j4.r": "Investor · Maghreb Growth Fund",
+    "jury.j5.r": "Architect · Heritage & City studio",
+    "jury.j6.r": "Innovation Director · Energy group",
+    "jury.j7.r": "Economist · National Finance Council",
+    "jury.j8.r": "Editor in Chief · Weekly business journal",
+
+    "partners.eyebrow": "Partners & sponsors",
+    "partners.h2": "Alongside the institutions that build Algeria.",
+    "partners.lead": "The AEI Awards bring together official partners, media and sponsors around a shared ambition: to give Algerian excellence the stage it deserves.",
+    "partners.t1": "Official Partner",
+    "partners.t2": "Media Partners",
+    "partners.t3": "Sponsors",
+    "partners.cta.h": "Become a partner of the 1st edition.",
+    "partners.cta.b": "Request the partnership brief",
+
+    "band.eyebrow": "2026 Edition",
+    "band.h2": "Your name, engraved on the first edition.",
+    "band.lead": "Applications are open until September 30, 2026. Apply, or nominate an organisation that deserves it.",
+    "band.cta1": "Apply now",
+    "band.cta2": "Nominate a laureate",
+
+    "contact.eyebrow": "Contact & application",
+    "contact.h2": "Let's talk about your file.",
+    "contact.lead": "A question about the rules, a partnership, a file to submit? Our team gets back to you within 48 working hours.",
+    "contact.info.h": "Awards Secretariat",
+    "contact.info.b": "All official correspondence should be addressed to the AEI Awards Secretariat, operated by the Evencia agency.",
+    "contact.l.email": "Email",
+    "contact.l.phone": "Phone",
+    "contact.l.addr": "Address",
+    "contact.l.addr.v": "14, rue des Frères Bouadou<br/>Bir Mourad Raïs, 16000 Algiers",
+    "contact.l.hours": "Hours",
+    "contact.l.hours.v": "Sun — Thu · 9:00 — 17:30",
+
+    "form.name": "Full name",
+    "form.email": "Email",
+    "form.org": "Organization",
+    "form.cat": "Category",
+    "form.cat.opt0": "— Select a category —",
+    "form.cat.opt1": "Technological Innovation",
+    "form.cat.opt2": "Entrepreneurial Excellence",
+    "form.cat.opt3": "Social Impact & Sustainability",
+    "form.cat.opt4": "Digital Transformation",
+    "form.cat.opt5": "Young Talent of the Year",
+    "form.cat.opt6": "International Outreach",
+    "form.cat.opt7": "Partnership / Sponsoring",
+    "form.msg": "Message",
+    "form.msg.ph": "Briefly introduce your application or your enquiry.",
+    "form.file": "Application file",
+    "form.file.b": "Drop a file",
+    "form.file.t": "or click to browse",
+    "form.file.e": "PDF, DOCX · 25 MB maximum",
+    "form.legal": "By submitting this form you agree that your data will be used to process your application.",
+    "form.submit": "Send my application",
+    "form.ok.h": "Your application has been received.",
+    "form.ok.b": "The AEI Awards Secretariat will confirm receipt of your file within 48 working hours.",
+
+    "foot.about": "The national distinction celebrating excellence and innovation across Algerian companies, talents and initiatives. Inaugural edition, Algiers, 2026.",
+    "foot.h1": "Navigation",
+    "foot.h2": "Resources",
+    "foot.h3": "Follow",
+    "foot.l.reg": "Rules",
+    "foot.l.faq": "FAQ",
+    "foot.l.press": "Press room",
+    "foot.l.mentions": "Legal notice",
+    "foot.l.privacy": "Privacy",
+    "foot.copy": "© 2026 AEI Awards — Algeria Excellence & Innovation Awards. All rights reserved.",
+    "foot.designed": "Designed & developed by "
+  }
+};
+
+let currentLang = "fr";
+
+function applyLang(lang) {
+  currentLang = lang;
+  const dict = i18n[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = "ltr";
+
+  // text content nodes
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key] !== undefined) {
+      // for elements that may contain HTML (line breaks etc.)
+      if (dict[key].includes("<")) el.innerHTML = dict[key];
+      else el.textContent = dict[key];
+    }
+  });
+  // placeholders + attributes
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    if (dict[key] !== undefined) el.setAttribute("placeholder", dict[key]);
+  });
+  // meta
+  const title = dict["meta.title"]; if (title) document.title = title;
+  const md = document.querySelector('meta[name="description"]'); if (md && dict["meta.desc"]) md.setAttribute("content", dict["meta.desc"]);
+
+  // toggle pressed states
+  document.getElementById("langFR").setAttribute("aria-pressed", lang === "fr");
+  document.getElementById("langEN").setAttribute("aria-pressed", lang === "en");
+}
+
+document.getElementById("langFR").addEventListener("click", () => applyLang("fr"));
+document.getElementById("langEN").addEventListener("click", () => applyLang("en"));
+
+/* =========================================================
+   Mobile menu
+   ========================================================= */
+const menuBtn = document.getElementById("menuBtn");
+menuBtn.addEventListener("click", () => {
+  const open = document.body.classList.toggle("menu-open");
+  menuBtn.setAttribute("aria-expanded", open);
+});
+document.querySelectorAll("#mobileMenu a").forEach(a =>
+  a.addEventListener("click", () => {
+    document.body.classList.remove("menu-open");
+    menuBtn.setAttribute("aria-expanded", false);
+  })
+);
+
+/* =========================================================
+   Sticky header state + scroll progress
+   ========================================================= */
+const header = document.getElementById("siteHeader");
+const progress = document.getElementById("scrollProgress");
+function onScroll() {
+  const y = window.scrollY;
+  header.classList.toggle("scrolled", y > 8);
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  const p = h > 0 ? (y / h) * 100 : 0;
+  progress.style.width = p + "%";
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+/* =========================================================
+   Reveal on scroll
+   ========================================================= */
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reduced) {
+  document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+} else {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.14, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+}
+
+/* =========================================================
+   Hero orchestrated load-in
+   ========================================================= */
+window.addEventListener("DOMContentLoaded", () => {
+  if (reduced) {
+    document.querySelectorAll(".hero .reveal").forEach(el => el.classList.add("in"));
+    return;
+  }
+  // stagger via classes already in place
+  requestAnimationFrame(() => {
+    document.querySelectorAll(".hero .reveal").forEach(el => el.classList.add("in"));
+  });
+});
+
+/* =========================================================
+   Counter animation for stats
+   ========================================================= */
+function animateCounter(el) {
+  const target = parseInt(el.getAttribute("data-counter"), 10);
+  if (reduced) { el.firstChild ? el.firstChild.nodeValue = target.toLocaleString() : el.textContent = target.toLocaleString(); return; }
+  const dur = 1400;
+  const start = performance.now();
+  function tick(t) {
+    const p = Math.min(1, (t - start) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const v = Math.round(target * eased);
+    // write the number into the first text node so adjacent <sup> tags are preserved
+    if (el.firstChild && el.firstChild.nodeType === 3) {
+      el.firstChild.nodeValue = v.toLocaleString();
+    } else {
+      // create a text node before existing children if needed
+      const txt = document.createTextNode(v.toLocaleString());
+      el.insertBefore(txt, el.firstChild);
+    }
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+const statIo = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll("[data-counter]").forEach(animateCounter);
+      statIo.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll(".stats").forEach(s => statIo.observe(s));
+
+/* =========================================================
+   File drop input
+   ========================================================= */
+const drop = document.getElementById("fileDrop");
+const fileInput = document.getElementById("f-file");
+const fileName = document.getElementById("fileName");
+["dragenter","dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("hot"); }));
+["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("hot"); }));
+drop.addEventListener("drop", (e) => {
+  if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+    fileInput.files = e.dataTransfer.files;
+    fileName.textContent = e.dataTransfer.files[0].name;
+  }
+});
+fileInput.addEventListener("change", () => {
+  if (fileInput.files[0]) fileName.textContent = fileInput.files[0].name;
+});
+drop.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); }
+});
+
+/* =========================================================
+   Form submit (front-end only)
+   ========================================================= */
+const form = document.getElementById("applyForm");
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  // very light validation
+  const name = form.querySelector("#f-name");
+  const email = form.querySelector("#f-email");
+  const cat = form.querySelector("#f-cat");
+  let ok = true;
+  [name, email, cat].forEach(el => {
+    if (!el.value.trim()) { el.style.borderBottomColor = "#c9a86a"; ok = false; }
+  });
+  if (!ok) return;
+  form.classList.add("sent");
+  const r = form.getBoundingClientRect();
+  window.scrollTo({ top: window.scrollY + r.top - 120, behavior: "smooth" });
+});
+
+/* =========================================================
+   Initial language
+   ========================================================= */
+applyLang("fr");
+</script>
+</body>
+</html>

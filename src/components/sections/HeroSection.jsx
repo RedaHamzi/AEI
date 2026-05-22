@@ -1,60 +1,89 @@
-import React, { useEffect, useState, useRef } from 'react'
-import { motion } from 'framer-motion'
+import React, { useEffect, useState } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
-import { ChevronDown, Award } from 'lucide-react'
-import { Button } from '../ui/button'
 import { supabase } from '../../lib/supabaseClient'
 import { useAppStore } from '../../stores/appStore'
+import { stagger, fadeUp } from '../../lib/animations'
 
-const GeometricBackground = () => {
+function StarSVG({ className = '' }) {
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {/* Large circles */}
-      <motion.div
-        className="absolute -top-20 -right-20 w-96 h-96 rounded-full border border-[#D4AF37]/10"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
-      />
-      <motion.div
-        className="absolute -top-10 -right-10 w-72 h-72 rounded-full border border-[#D4AF37]/15"
-        animate={{ rotate: -360 }}
-        transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
-      />
-      <motion.div
-        className="absolute bottom-20 -left-20 w-80 h-80 rounded-full border border-[#D4AF37]/8"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 50, repeat: Infinity, ease: 'linear' }}
-      />
-      {/* Gold lines */}
-      <div className="absolute top-1/3 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/20 to-transparent" />
-      <div className="absolute top-2/3 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/10 to-transparent" />
-      {/* Vertical lines */}
-      <div className="absolute left-1/4 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[#D4AF37]/15 to-transparent" />
-      <div className="absolute right-1/4 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[#D4AF37]/10 to-transparent" />
-      {/* Dots */}
-      {[...Array(8)].map((_, i) => (
-        <motion.div
-          key={i}
-          className="absolute w-1.5 h-1.5 rounded-full bg-[#D4AF37]/30"
-          style={{
-            left: `${15 + (i * 11)}%`,
-            top: `${20 + (i % 3) * 25}%`,
-          }}
-          animate={{ opacity: [0.3, 0.8, 0.3], scale: [1, 1.5, 1] }}
-          transition={{ duration: 2 + i * 0.5, repeat: Infinity, delay: i * 0.3 }}
-        />
-      ))}
-      {/* Large gradient orbs */}
-      <div className="absolute top-0 right-1/3 w-[500px] h-[500px] rounded-full bg-[#D4AF37]/5 blur-3xl" />
-      <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] rounded-full bg-[#D4AF37]/5 blur-3xl" />
+    <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
+      <g fill="currentColor">
+        <path d="M50 4 L58 30 L84 22 L70 44 L96 50 L70 56 L84 78 L58 70 L50 96 L42 70 L16 78 L30 56 L4 50 L30 44 L16 22 L42 30 Z" opacity=".95"/>
+        <circle cx="50" cy="50" r="6" fill="#0d0c09"/>
+        <circle cx="50" cy="50" r="2.5" fill="#c9a86a"/>
+      </g>
+    </svg>
+  )
+}
+
+function Medallion() {
+  return (
+    <div className="medallion" aria-hidden="true">
+      <div className="rot">
+        <svg viewBox="0 0 400 400">
+          <defs>
+            <path id="circlePath" d="M 200,200 m -160,0 a 160,160 0 1,1 320,0 a 160,160 0 1,1 -320,0"/>
+          </defs>
+          <text fill="#c9a86a" fontFamily="Manrope" fontSize="11" letterSpacing="6">
+            <textPath href="#circlePath">ALGERIA EXCELLENCE &amp; INNOVATION AWARDS  ·  ÉDITION I  ·  ALGER 2026  ·  </textPath>
+          </text>
+        </svg>
+      </div>
+      <div className="ring" />
+      <div className="ring r2" />
+      <div className="ring r3" />
+      <div className="center">
+        <span className="year">MMXXVI</span>
+        <StarSVG className="star" />
+        <span className="label">PRIX · EXCELLENCE · INNOVATION</span>
+      </div>
     </div>
   )
+}
+
+// Word-by-word animated headline
+function WordReveal({ text, style, className }) {
+  const words = text.split(' ')
+  return (
+    <motion.span
+      variants={stagger}
+      initial="hidden"
+      animate="visible"
+      className={className}
+      style={{ display: 'inline', ...style }}
+    >
+      {words.map((word, i) => (
+        <motion.span
+          key={i}
+          variants={fadeUp}
+          style={{ display: 'inline-block', marginRight: '0.28em' }}
+        >
+          {word}
+        </motion.span>
+      ))}
+    </motion.span>
+  )
+}
+
+const statVariants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: (i) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, delay: 0.6 + i * 0.14, ease: [0.22, 1, 0.36, 1] },
+  }),
 }
 
 export default function HeroSection() {
   const { t } = useTranslation()
   const { language } = useAppStore()
   const [settings, setSettings] = useState({})
+  const [medallionFloating, setMedallionFloating] = useState(false)
+
+  const { scrollY } = useScroll()
+  const blobTopY   = useTransform(scrollY, [0, 600], [0, -80])
+  const blobBotY   = useTransform(scrollY, [0, 600], [0, 60])
 
   useEffect(() => {
     async function fetchSettings() {
@@ -68,126 +97,208 @@ export default function HeroSection() {
     fetchSettings()
   }, [])
 
-  const heroTitle = settings[`hero_title_${language}`] || 
-    (language === 'fr' ? 'AEI Awards - Algérie Excellence & Innovation' : 'AEI Awards - Algeria Excellence & Innovation')
-  const heroSubtitle = settings[`hero_subtitle_${language}`] || 
-    (language === 'fr' ? "Célébrons l'excellence et l'innovation algérienne" : 'Celebrating Algerian excellence and innovation')
+  const heroTitle = settings[`hero_title_${language}`] ||
+    (language === 'fr' ? 'Algérie Excellence & Innovation' : 'Algeria Excellence & Innovation')
+  const heroSubtitle = settings[`hero_subtitle_${language}`] ||
+    (language === 'fr'
+      ? "Célébrons l'excellence et l'innovation algérienne"
+      : 'Celebrating Algerian excellence and innovation')
 
   const scrollToApply = () => {
     document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth' })
   }
 
+  const stats = [
+    { num: '10+', label: language === 'fr' ? 'Catégories' : 'Categories' },
+    { num: '500+', label: language === 'fr' ? 'Candidatures' : 'Applications' },
+    { num: '50+', label: language === 'fr' ? 'Jurés' : 'Jury Members' },
+  ]
+
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center hero-bg overflow-hidden">
-      <GeometricBackground />
-
-      {/* Main content */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20 pb-12">
-        {/* Award badge */}
+    <section className="relative overflow-hidden" style={{ isolation: 'isolate' }}>
+      {/* Background with parallax blobs */}
+      <div className="absolute inset-0 z-[-1] overflow-hidden" aria-hidden="true">
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 bg-[#D4AF37]/10 border border-[#D4AF37]/30 rounded-full px-5 py-2 mb-8"
-        >
-          <Award className="w-4 h-4 text-[#D4AF37]" />
-          <span className="text-[#D4AF37] text-sm font-semibold tracking-wider uppercase">
-            {language === 'fr' ? 'Édition 2025' : '2025 Edition'}
-          </span>
-        </motion.div>
-
-        {/* Title */}
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight tracking-tight mb-6"
-        >
-          {heroTitle.split(' - ').map((part, i) => (
-            <React.Fragment key={i}>
-              {i === 0 ? (
-                <span className="gold-text">{part}</span>
-              ) : (
-                <span className="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl mt-2 text-white/90">
-                  {part}
-                </span>
-              )}
-            </React.Fragment>
-          ))}
-        </motion.h1>
-
-        {/* Subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed font-serif italic"
-        >
-          {heroSubtitle}
-        </motion.p>
-
-        {/* Gold divider */}
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="w-24 h-0.5 bg-[#D4AF37] mx-auto mb-10 rounded-full"
+          style={{
+            y: blobTopY,
+            position: 'absolute',
+            width: '900px',
+            height: '900px',
+            right: '-260px',
+            top: '-340px',
+            background: 'radial-gradient(closest-side, rgba(201,168,106,.18), rgba(201,168,106,.06) 40%, transparent 70%)',
+            filter: 'blur(10px)',
+          }}
         />
-
-        {/* CTAs */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
-          <Button
-            size="lg"
-            onClick={scrollToApply}
-            className="bg-[#D4AF37] text-slate-900 hover:bg-[#B8960C] font-bold rounded-full px-8 py-3 text-base shadow-2xl shadow-[#D4AF37]/30 hover:scale-105 transition-all duration-200"
-          >
-            {t('hero.cta')}
-          </Button>
-          <Button
-            variant="outline"
-            size="lg"
-            onClick={() => document.getElementById('categories')?.scrollIntoView({ behavior: 'smooth' })}
-            className="border-white/30 text-white hover:bg-white/10 hover:border-white/50 rounded-full px-8 py-3 text-base backdrop-blur-sm"
-          >
-            {t('hero.scroll')}
-          </Button>
-        </motion.div>
-
-        {/* Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
-          className="grid grid-cols-3 gap-8 mt-20 max-w-lg mx-auto"
+          style={{
+            y: blobBotY,
+            position: 'absolute',
+            width: '700px',
+            height: '700px',
+            left: '-240px',
+            bottom: '-280px',
+            background: 'radial-gradient(closest-side, rgba(120,100,60,.18), transparent 70%)',
+          }}
+        />
+        <div className="hero-grid-bg" />
+        {/* Animated lines */}
+        <svg
+          className="absolute inset-0 w-full h-full opacity-[.16]"
+          viewBox="0 0 1200 800"
+          preserveAspectRatio="none"
+          aria-hidden="true"
         >
           {[
-            { number: '10+', label: language === 'fr' ? 'Catégories' : 'Categories' },
-            { number: '500+', label: language === 'fr' ? 'Candidatures' : 'Applications' },
-            { number: '50+', label: language === 'fr' ? 'Jurés' : 'Jury Members' },
-          ].map((stat, i) => (
-            <div key={i} className="text-center">
-              <div className="text-2xl sm:text-3xl font-bold text-[#D4AF37]">{stat.number}</div>
-              <div className="text-slate-400 text-xs sm:text-sm mt-1">{stat.label}</div>
-            </div>
+            "M-20 600 Q 200 500 400 540 T 800 480 T 1220 420",
+            "M-20 660 Q 200 580 400 600 T 800 540 T 1220 500",
+            "M-20 720 Q 200 660 400 660 T 800 600 T 1220 580",
+            "M-20 540 Q 200 420 400 480 T 800 420 T 1220 340",
+          ].map((d, i) => (
+            <path
+              key={i}
+              d={d}
+              stroke="#c9a86a"
+              strokeWidth="1"
+              fill="none"
+              strokeDasharray="600"
+              strokeDashoffset="600"
+              style={{
+                animation: `dash 8s cubic-bezier(.2,.7,.2,1) forwards infinite`,
+                animationDelay: `${i * 1.2}s`,
+              }}
+            />
           ))}
-        </motion.div>
+          <style>{`
+            @keyframes dash {
+              0%   { stroke-dashoffset: 600; opacity: 1; }
+              40%  { stroke-dashoffset: 0;   opacity: .7; }
+              100% { stroke-dashoffset: -600; opacity: 0; }
+            }
+          `}</style>
+        </svg>
       </div>
 
-      {/* Scroll indicator */}
-      <motion.button
-        onClick={() => document.getElementById('categories')?.scrollIntoView({ behavior: 'smooth' })}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/60 hover:text-[#D4AF37] transition-colors duration-200 flex flex-col items-center gap-2"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
+      {/* Inner */}
+      <div
+        className="relative max-w-[1240px] mx-auto px-[clamp(20px,4vw,56px)]"
+        style={{ padding: 'clamp(80px,12vw,160px) clamp(20px,4vw,56px) clamp(80px,10vw,140px)' }}
       >
-        <span className="text-xs uppercase tracking-widest">{t('hero.scroll')}</span>
-        <ChevronDown className="w-5 h-5" />
-      </motion.button>
+        <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-14 lg:gap-20 items-center">
+
+          {/* Left: text content */}
+          <div>
+            {/* Edition tag */}
+            <motion.div
+              initial={{ opacity: 0, y: -16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="edition-tag mb-7"
+            >
+              <span className="dot" />
+              {language === 'fr' ? 'Édition 2026 · Alger' : '2026 Edition · Algiers'}
+            </motion.div>
+
+            {/* Title — word-by-word reveal */}
+            <h1
+              className="display mt-0 mb-6"
+              style={{ fontSize: 'clamp(46px, 8vw, 112px)', letterSpacing: '-.02em', lineHeight: .98, fontFamily: "'Cormorant Garamond', serif" }}
+            >
+              <motion.span
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.1 }}
+                style={{ fontStyle: 'italic', color: '#e3c98e', fontWeight: 500, display: 'inline-block' }}
+              >
+                {heroTitle.split(' ')[0]}
+              </motion.span>
+              {' '}
+              <span className="inline-block w-[.18em] h-[.14em] rounded-full bg-[#c9a86a] translate-y-[-0.36em] mx-[.12em]" aria-hidden="true" />
+              {' '}
+              <WordReveal
+                text={heroTitle.split(' ').slice(1).join(' ')}
+                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              />
+            </h1>
+
+            {/* Subtitle */}
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.25 }}
+              className="lead mb-10"
+              style={{ fontSize: 'clamp(17px,1.4vw,20px)', maxWidth: '56ch', margin: '0 0 40px' }}
+            >
+              {heroSubtitle}
+            </motion.p>
+
+            {/* CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="flex flex-wrap gap-[14px]"
+            >
+              <motion.button
+                whileTap={{ scale: 0.94 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+                onClick={scrollToApply}
+                className="inline-flex items-center gap-2 text-[13px] font-medium tracking-[.12em] uppercase px-[22px] py-[14px] rounded-full bg-[#c9a86a] text-[#0d0c09] border border-transparent"
+              >
+                {t('hero.cta')}
+              </motion.button>
+              <motion.button
+                whileTap={{ scale: 0.94 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+                onClick={() => document.getElementById('categories')?.scrollIntoView({ behavior: 'smooth' })}
+                className="inline-flex items-center gap-2 text-[13px] font-medium tracking-[.12em] uppercase px-[22px] py-[14px] rounded-full bg-transparent text-[#f1ebdc] border border-[rgba(214,188,134,.28)]"
+              >
+                {t('hero.scroll')}
+              </motion.button>
+            </motion.div>
+
+            {/* Stats — stagger group */}
+            <div className="mt-14 pt-8 border-t border-[rgba(214,188,134,.14)] grid grid-cols-3 gap-8 max-w-[540px]">
+              {stats.map((s, i) => (
+                <motion.div
+                  key={s.label}
+                  custom={i}
+                  variants={statVariants}
+                  initial="hidden"
+                  animate="visible"
+                >
+                  <div
+                    className="text-[#e3c98e] leading-none tracking-tight"
+                    style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(28px,3vw,40px)', letterSpacing: '-.02em' }}
+                  >
+                    {s.num}
+                  </div>
+                  <div className="mt-2 text-[10px] tracking-[.26em] uppercase text-[#8a8474]">
+                    {s.label}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: Medallion — entrance then float loop */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={medallionFloating
+              ? { opacity: 1, scale: 1, y: [0, -12, 0] }
+              : { opacity: 1, scale: 1 }}
+            transition={medallionFloating
+              ? { y: { duration: 5, repeat: Infinity, ease: 'easeInOut' } }
+              : { duration: 1.2, delay: 0.2 }}
+            onAnimationComplete={() => {
+              if (!medallionFloating) setMedallionFloating(true)
+            }}
+            className="hidden lg:flex justify-end"
+          >
+            <Medallion />
+          </motion.div>
+        </div>
+      </div>
     </section>
   )
 }

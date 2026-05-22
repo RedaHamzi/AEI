@@ -1,58 +1,63 @@
 import React, { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
-import { Newspaper, ArrowRight, Calendar } from 'lucide-react'
 import { supabase } from '../../lib/supabaseClient'
 import { useAppStore } from '../../stores/appStore'
 import { getLocalizedField, formatDate, truncate } from '../../lib/utils'
-import { Button } from '../ui/button'
+import { fadeUp, stagger, goldLine, cardHover, cardHoverTransition } from '../../lib/animations'
 
-function NewsCard({ article, lang, index }) {
+function NewsCoverFallback() {
+  return (
+    <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" className="w-full h-full">
+      <rect width="800" height="500" fill="#131108"/>
+      <g fill="none" stroke="rgba(201,168,106,.35)">
+        {Array.from({ length: 18 }).map((_, i) => (
+          <line key={i} x1={i * 48} y1="0" x2={i * 48 - 100} y2="500"/>
+        ))}
+      </g>
+      <g transform="translate(560 240)" fill="#c9a86a">
+        <path d="M0,-90 L17,-25 L78,-45 L40,9 L88,20 L40,31 L78,90 L17,36 L0,106 L-17,36 L-78,90 L-40,31 L-88,20 L-40,9 L-78,-45 L-17,-25 Z" opacity=".85"/>
+      </g>
+    </svg>
+  )
+}
+
+function NewsCard({ article, lang }) {
   const firstImage = article.news_images?.[0]
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      whileHover={{ y: -4 }}
-      className="glass-card card-shine overflow-hidden group border border-white/10 hover:border-[#D4AF37]/20 transition-all duration-300"
+      variants={fadeUp}
+      whileHover={cardHover}
+      whileTap={{ scale: 0.98 }}
+      transition={cardHoverTransition}
+      className="news-card-dark pressable overflow-hidden"
     >
-      {/* Image */}
-      <div className="h-52 overflow-hidden bg-slate-100">
-        {firstImage?.image_url ? (
-          <img
-            src={firstImage.image_url}
-            alt={getLocalizedField(article, 'title', lang)}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          />
-        ) : (
-          <div className="w-full h-full bg-gradient-to-br from-[#0F172A] to-[#1E293B] flex items-center justify-center">
-            <Newspaper className="w-12 h-12 text-[#D4AF37]/30" />
-          </div>
-        )}
+      {/* Image with zoom on hover */}
+      <div className="nc-img overflow-hidden">
+        <motion.div
+          className="w-full h-full"
+          whileHover={{ scale: 1.08 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {firstImage?.image_url ? (
+            <img
+              src={firstImage.image_url}
+              alt={getLocalizedField(article, 'title', lang)}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <NewsCoverFallback />
+          )}
+        </motion.div>
       </div>
-
-      {/* Content */}
-      <div className="p-6">
-        <div className="flex items-center gap-2 text-xs text-slate-400 mb-3">
-          <Calendar className="w-3.5 h-3.5" />
-          <time>{formatDate(article.published_at, lang === 'fr' ? 'fr-FR' : 'en-US')}</time>
-        </div>
-        <h3 className="font-bold text-slate-900 text-lg leading-tight mb-2 group-hover:text-[#D4AF37] transition-colors duration-200">
-          {getLocalizedField(article, 'title', lang)}
-        </h3>
-        <p className="text-slate-500 text-sm leading-relaxed">
-          {truncate(getLocalizedField(article, 'content', lang), 120)}
-        </p>
-
-        <div className="flex items-center gap-1.5 mt-5 text-[#D4AF37] text-sm font-semibold group">
-          <span className="group-hover:underline">
-            {lang === 'fr' ? 'Lire la suite' : 'Read more'}
-          </span>
-          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-        </div>
+      <div className="nc-body">
+        <time dateTime={article.published_at}>
+          {formatDate(article.published_at, lang === 'fr' ? 'fr-FR' : 'en-US')}
+        </time>
+        <h3>{getLocalizedField(article, 'title', lang)}</h3>
+        <p>{truncate(getLocalizedField(article, 'content', lang), 120)}</p>
+        <span className="nc-read">{lang === 'fr' ? 'Lire la suite →' : 'Read more →'}</span>
       </div>
     </motion.article>
   )
@@ -84,46 +89,65 @@ export default function NewsSection() {
   }, [])
 
   return (
-    <section className="py-16 md:py-24 bg-[#F8FAFC]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="aei-section" style={{ background: '#131108' }}>
+      <div className="aei-container">
         {/* Section header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-14"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-80px' }}
+          className="mb-16"
         >
-          <div className="inline-flex items-center gap-2 bg-[#D4AF37]/10 border border-[#D4AF37]/20 rounded-full px-4 py-1.5 mb-4">
-            <Newspaper className="w-4 h-4 text-[#D4AF37]" />
-            <span className="text-[#D4AF37] text-xs font-bold tracking-widest uppercase">
-              {language === 'fr' ? 'Actualités' : 'Latest News'}
-            </span>
-          </div>
-          <h2 className="section-heading">{t('news.title')}</h2>
-          <p className="section-subheading">{t('news.subtitle')}</p>
-          <div className="gold-line mx-auto mt-6" />
+          <span className="eyebrow mb-4 block">
+            {language === 'fr' ? 'Actualités' : 'Latest News'}
+          </span>
+          <h2
+            className="display mt-3"
+            style={{ fontSize: 'clamp(34px,4.4vw,60px)', color: '#f1ebdc' }}
+          >
+            {t('news.title')}
+          </h2>
+          {/* Gold animated underline */}
+          <motion.span
+            variants={goldLine}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="block h-px mt-4 origin-left"
+            style={{ background: 'linear-gradient(90deg, transparent, #D4AF37, transparent)', maxWidth: '200px' }}
+          />
+          <p className="lead mt-4">{t('news.subtitle')}</p>
         </motion.div>
 
         {loading && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="news-grid-dark">
             {[...Array(3)].map((_, i) => (
-              <div key={i} className="h-80 bg-slate-200 rounded-2xl animate-pulse" />
+              <div
+                key={i}
+                className="news-card-dark opacity-40"
+                style={{ minHeight: 320 }}
+              />
             ))}
           </div>
         )}
 
         {!loading && news.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {news.map((article, i) => (
-              <NewsCard key={article.id} article={article} lang={language} index={i} />
+          <motion.div
+            className="news-grid-dark"
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-80px' }}
+          >
+            {news.map((article) => (
+              <NewsCard key={article.id} article={article} lang={language} />
             ))}
-          </div>
+          </motion.div>
         )}
 
         {!loading && news.length === 0 && (
-          <div className="text-center py-16 text-slate-400">
-            <Newspaper className="w-12 h-12 mx-auto mb-4 opacity-30" />
+          <div className="text-center py-16 text-[#8a8474]">
             <p>{t('news.noNews')}</p>
           </div>
         )}
