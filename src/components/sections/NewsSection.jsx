@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { supabase } from '../../lib/supabaseClient'
 import { useAppStore } from '../../stores/appStore'
@@ -22,7 +22,104 @@ function NewsCoverFallback() {
   )
 }
 
-function NewsCard({ article, lang }) {
+function NewsModal({ article, lang, onClose }) {
+  const images = article.news_images || []
+
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [onClose])
+
+  return (
+    <AnimatePresence>
+      <motion.div
+        key="backdrop"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        onClick={onClose}
+        className="fixed inset-0 z-50 flex items-center justify-center p-4"
+        style={{ background: 'rgba(0,0,0,0.82)', backdropFilter: 'blur(4px)' }}
+      >
+        <motion.div
+          key="modal"
+          initial={{ opacity: 0, scale: 0.92, y: 24 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.92, y: 24 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          onClick={(e) => e.stopPropagation()}
+          className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl"
+          style={{ background: '#1a1608', border: '1px solid rgba(212,175,55,0.25)' }}
+        >
+          {/* Close button */}
+          <button
+            onClick={onClose}
+            className="absolute top-4 right-4 z-10 flex items-center justify-center w-9 h-9 rounded-full"
+            style={{ background: 'rgba(0,0,0,0.5)', color: '#D4AF37', fontSize: 20, lineHeight: 1 }}
+          >
+            ×
+          </button>
+
+          {/* Cover image */}
+          <div className="w-full overflow-hidden rounded-t-2xl" style={{ height: 260 }}>
+            {images[0]?.image_url ? (
+              <img
+                src={images[0].image_url}
+                alt={getLocalizedField(article, 'title', lang)}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <NewsCoverFallback />
+            )}
+          </div>
+
+          {/* Content */}
+          <div className="p-8">
+            <time
+              dateTime={article.published_at}
+              style={{ color: '#D4AF37', fontSize: 13, letterSpacing: '0.08em', textTransform: 'uppercase' }}
+            >
+              {formatDate(article.published_at, lang === 'fr' ? 'fr-FR' : 'en-US')}
+            </time>
+            <h2
+              className="mt-3 mb-5"
+              style={{ color: '#f1ebdc', fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(20px, 3vw, 28px)', fontWeight: 700, lineHeight: 1.25 }}
+            >
+              {getLocalizedField(article, 'title', lang)}
+            </h2>
+            <div
+              style={{ color: '#b8ae98', fontSize: 15, lineHeight: 1.75, whiteSpace: 'pre-wrap' }}
+            >
+              {getLocalizedField(article, 'content', lang)}
+            </div>
+
+            {/* Extra images */}
+            {images.length > 1 && (
+              <div className="mt-8 grid grid-cols-2 gap-3">
+                {images.slice(1).map((img, i) => (
+                  <img
+                    key={i}
+                    src={img.image_url}
+                    alt=""
+                    className="w-full rounded-lg object-cover"
+                    style={{ height: 140 }}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        </motion.div>
+      </motion.div>
+    </AnimatePresence>
+  )
+}
+
+function NewsCard({ article, lang, onClick }) {
   const firstImage = article.news_images?.[0]
 
   return (
@@ -31,9 +128,9 @@ function NewsCard({ article, lang }) {
       whileHover={cardHover}
       whileTap={{ scale: 0.98 }}
       transition={cardHoverTransition}
-      className="news-card-dark pressable overflow-hidden"
+      onClick={onClick}
+      className="news-card-dark pressable overflow-hidden cursor-pointer"
     >
-      {/* Image with zoom on hover */}
       <div className="nc-img overflow-hidden">
         <motion.div
           className="w-full h-full"
@@ -68,6 +165,7 @@ export default function NewsSection() {
   const { language } = useAppStore()
   const [news, setNews] = useState([])
   const [loading, setLoading] = useState(true)
+  const [selected, setSelected] = useState(null)
 
   useEffect(() => {
     async function fetchNews() {
@@ -91,7 +189,6 @@ export default function NewsSection() {
   return (
     <section className="aei-section" style={{ background: '#131108' }}>
       <div className="aei-container">
-        {/* Section header */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -108,7 +205,6 @@ export default function NewsSection() {
           >
             {t('news.title')}
           </h2>
-          {/* Gold animated underline */}
           <motion.span
             variants={goldLine}
             initial="hidden"
@@ -123,11 +219,7 @@ export default function NewsSection() {
         {loading && (
           <div className="news-grid-dark">
             {[...Array(3)].map((_, i) => (
-              <div
-                key={i}
-                className="news-card-dark opacity-40"
-                style={{ minHeight: 320 }}
-              />
+              <div key={i} className="news-card-dark opacity-40" style={{ minHeight: 320 }} />
             ))}
           </div>
         )}
@@ -141,7 +233,12 @@ export default function NewsSection() {
             viewport={{ once: true, margin: '-80px' }}
           >
             {news.map((article) => (
-              <NewsCard key={article.id} article={article} lang={language} />
+              <NewsCard
+                key={article.id}
+                article={article}
+                lang={language}
+                onClick={() => setSelected(article)}
+              />
             ))}
           </motion.div>
         )}
@@ -152,6 +249,16 @@ export default function NewsSection() {
           </div>
         )}
       </div>
+
+      <AnimatePresence>
+        {selected && (
+          <NewsModal
+            article={selected}
+            lang={language}
+            onClose={() => setSelected(null)}
+          />
+        )}
+      </AnimatePresence>
     </section>
   )
 }
