@@ -29,9 +29,6 @@ function TierRow({ label, items }) {
           <motion.div
             key={partner.id}
             variants={scaleIn}
-            whileHover={{ scale: 1.1, filter: 'grayscale(0) brightness(1.15)' }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 18 }}
             className="logo-cell-dark pressable"
           >
             {partner.logo_url ? (

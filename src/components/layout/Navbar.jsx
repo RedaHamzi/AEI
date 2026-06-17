@@ -144,12 +144,12 @@ export default function Navbar() {
             {/* Mobile hamburger */}
             <button
               onClick={() => setIsMobileOpen(!isMobileOpen)}
-              className="md:hidden flex flex-col gap-[5px] w-9 h-9 items-center justify-center bg-transparent border-0"
+              className="md:hidden flex flex-col gap-[5px] w-9 h-9 items-center justify-center bg-transparent border-0 cursor-pointer relative z-50"
               aria-label="Toggle menu"
             >
               <span
                 className="w-[22px] h-px bg-[#f1ebdc] transition-transform duration-300 origin-center"
-                style={isMobileOpen ? { transform: 'translateY(3px) rotate(45deg)' } : {}}
+                style={isMobileOpen ? { transform: 'translateY(6px) rotate(45deg)' } : {}}
               />
               <span
                 className="w-[22px] h-px bg-[#f1ebdc] transition-opacity duration-300"
@@ -157,7 +157,7 @@ export default function Navbar() {
               />
               <span
                 className="w-[22px] h-px bg-[#f1ebdc] transition-transform duration-300 origin-center"
-                style={isMobileOpen ? { transform: 'translateY(-3px) rotate(-45deg)' } : {}}
+                style={isMobileOpen ? { transform: 'translateY(-6px) rotate(-45deg)' } : {}}
               />
             </button>
           </div>
@@ -171,7 +171,8 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.3 }}
-              className="md:hidden fixed inset-x-0 top-[76px] bottom-0 bg-[#0d0c09] border-t border-[rgba(214,188,134,.14)] z-50 px-[clamp(20px,4vw,56px)] py-8 overflow-y-auto"
+              className="md:hidden fixed left-0 right-0 top-[76px] bg-[#0d0c09] border-t border-[rgba(214,188,134,.14)] z-40 px-[clamp(20px,4vw,56px)] py-8 overflow-y-auto"
+              style={{ height: 'calc(100vh - 76px)' }}
             >
               {/* Stagger nav links */}
               <motion.ul
